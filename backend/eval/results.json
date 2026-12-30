@@ -1,0 +1,1657 @@
+{
+ "date": "2026-12-30",
+ "trained_on": 100,
+ "limit": 30,
+ "summary": {
+  "small": {
+   "correct": 71,
+   "usd": 0.0,
+   "too_low": 29,
+   "too_high": 0,
+   "average_s": 10.030190000000001,
+   "p95_s": 27.306,
+   "used": {
+    "small": 100,
+    "large": 0
+   }
+  },
+  "rules": {
+   "correct": 86,
+   "usd": 0.0020494,
+   "too_low": 14,
+   "too_high": 13,
+   "average_s": 7.319850000000001,
+   "p95_s": 22.83,
+   "used": {
+    "small": 72,
+    "large": 28
+   }
+  },
+  "learned": {
+   "correct": 91,
+   "usd": 0.0045004,
+   "too_low": 9,
+   "too_high": 22,
+   "average_s": 4.70862,
+   "p95_s": 12.001,
+   "used": {
+    "small": 58,
+    "large": 42
+   }
+  },
+  "large": {
+   "correct": 100,
+   "usd": 0.007209,
+   "too_low": 0,
+   "too_high": 71,
+   "average_s": 1.30358,
+   "p95_s": 2.61,
+   "used": {
+    "small": 0,
+    "large": 100
+   }
+  }
+ },
+ "questions": [
+  {
+   "q": "What is the capital of Karnataka?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.6299999999999994e-05
+   },
+   "ms": {
+    "small": 3165,
+    "large": 2710
+   }
+  },
+  {
+   "q": "Who wrote the play Hamlet?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 9,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.49e-05
+   },
+   "ms": {
+    "small": 1874,
+    "large": 2494
+   }
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.0399999999999998e-05
+   },
+   "ms": {
+    "small": 1488,
+    "large": 2544
+   }
+  },
+  {
+   "q": "Is a tomato botanically a fruit or a vegetable?",
+   "level": "easy",
+   "rules": 6,
+   "learned": 16,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 6.0100000000000004e-05
+   },
+   "ms": {
+    "small": 11118,
+    "large": 2610
+   }
+  },
+  {
+   "q": "How many days are there in a leap year?",
+   "level": "easy",
+   "rules": 6,
+   "learned": 16,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.37e-05
+   },
+   "ms": {
+    "small": 5590,
+    "large": 1475
+   }
+  },
+  {
+   "q": "Translate the English word \"water\" into French.",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 1.53e-05
+   },
+   "ms": {
+    "small": 1883,
+    "large": 737
+   }
+  },
+  {
+   "q": "What colour do you get when you mix blue and yellow paint?",
+   "level": "easy",
+   "rules": 8,
+   "learned": 19,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 5.85e-05
+   },
+   "ms": {
+    "small": 4083,
+    "large": 1201
+   }
+  },
+  {
+   "q": "Which planet is known as the Red Planet?",
+   "level": "easy",
+   "rules": 6,
+   "learned": 15,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3e-05
+   },
+   "ms": {
+    "small": 2707,
+    "large": 1973
+   }
+  },
+  {
+   "q": "How many sides does a hexagon have?",
+   "level": "easy",
+   "rules": 5,
+   "learned": 14,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.08e-05
+   },
+   "ms": {
+    "small": 2462,
+    "large": 894
+   }
+  },
+  {
+   "q": "What is the opposite of the word \"ancient\"?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 11,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.36e-05
+   },
+   "ms": {
+    "small": 2441,
+    "large": 1099
+   }
+  },
+  {
+   "q": "Spell this word correctly: recieve",
+   "level": "easy",
+   "rules": 0,
+   "learned": 9,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.08e-05
+   },
+   "ms": {
+    "small": 1842,
+    "large": 1519
+   }
+  },
+  {
+   "q": "What is the largest ocean on Earth?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.89e-05
+   },
+   "ms": {
+    "small": 6127,
+    "large": 959
+   }
+  },
+  {
+   "q": "In which year did India become independent?",
+   "level": "easy",
+   "rules": 5,
+   "learned": 14,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 1.85e-05
+   },
+   "ms": {
+    "small": 2764,
+    "large": 874
+   }
+  },
+  {
+   "q": "What is the plural of \"child\"?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.61e-05
+   },
+   "ms": {
+    "small": 2236,
+    "large": 1083
+   }
+  },
+  {
+   "q": "Which gas do plants take in for photosynthesis?",
+   "level": "easy",
+   "rules": 6,
+   "learned": 15,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.8799999999999994e-05
+   },
+   "ms": {
+    "small": 2184,
+    "large": 1016
+   }
+  },
+  {
+   "q": "What is 7 times 8?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 15,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 1.4e-05
+   },
+   "ms": {
+    "small": 2330,
+    "large": 738
+   }
+  },
+  {
+   "q": "What is 15% of 240?",
+   "level": "easy",
+   "rules": 14,
+   "learned": 18,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.6e-05
+   },
+   "ms": {
+    "small": 4256,
+    "large": 779
+   }
+  },
+  {
+   "q": "How many minutes are there in 3 hours?",
+   "level": "easy",
+   "rules": 6,
+   "learned": 24,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.05e-05
+   },
+   "ms": {
+    "small": 7130,
+    "large": 1555
+   }
+  },
+  {
+   "q": "Which language is mainly spoken in Brazil?",
+   "level": "easy",
+   "rules": 5,
+   "learned": 14,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.97e-05
+   },
+   "ms": {
+    "small": 2023,
+    "large": 1088
+   }
+  },
+  {
+   "q": "What is the past tense of \"go\"?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.67e-05
+   },
+   "ms": {
+    "small": 1712,
+    "large": 807
+   }
+  },
+  {
+   "q": "Is this review positive or negative? \"The battery died after two days and support never replied.\"",
+   "level": "easy",
+   "rules": 11,
+   "learned": 23,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.9e-05
+   },
+   "ms": {
+    "small": 3419,
+    "large": 855
+   }
+  },
+  {
+   "q": "Is this review positive or negative? \"I was worried about the size, but it fits perfectly and looks great.\"",
+   "level": "easy",
+   "rules": 13,
+   "learned": 27,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.73e-05
+   },
+   "ms": {
+    "small": 3689,
+    "large": 1035
+   }
+  },
+  {
+   "q": "Read this message and say which day the meeting is now on: \"Hi all, the client asked to move Friday's review to Monday because two of their people are travelling. Same time, same link. Please bring the new logo files.\"",
+   "level": "easy",
+   "rules": 25,
+   "learned": 60,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4e-05
+   },
+   "ms": {
+    "small": 3217,
+    "large": 878
+   }
+  },
+  {
+   "q": "From this text, give only the email address: \"For refunds write to help@example.com or call us between 9 and 5 on weekdays.\"",
+   "level": "easy",
+   "rules": 15,
+   "learned": 45,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2e-05
+   },
+   "ms": {
+    "small": 3555,
+    "large": 702
+   }
+  },
+  {
+   "q": "From this note, what is the order number? \"Customer called about order 48213, placed on 4 May, and wants it delivered before the 10th.\"",
+   "level": "easy",
+   "rules": 17,
+   "learned": 48,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.43e-05
+   },
+   "ms": {
+    "small": 3074,
+    "large": 767
+   }
+  },
+  {
+   "q": "What does the abbreviation \"CPU\" stand for?",
+   "level": "easy",
+   "rules": 5,
+   "learned": 14,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.03e-05
+   },
+   "ms": {
+    "small": 2861,
+    "large": 807
+   }
+  },
+  {
+   "q": "What does HTML stand for?",
+   "level": "easy",
+   "rules": 4,
+   "learned": 13,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.9e-05
+   },
+   "ms": {
+    "small": 2799,
+    "large": 955
+   }
+  },
+  {
+   "q": "Which of these is not a fruit: apple, carrot, mango, banana?",
+   "level": "easy",
+   "rules": 8,
+   "learned": 18,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.5e-05
+   },
+   "ms": {
+    "small": 3040,
+    "large": 880
+   }
+  },
+  {
+   "q": "Sort these words alphabetically and give the first one: pear, fig, lemon, cherry.",
+   "level": "easy",
+   "rules": 31,
+   "learned": 14,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.5600000000000004e-05
+   },
+   "ms": {
+    "small": 3124,
+    "large": 986
+   }
+  },
+  {
+   "q": "What is the freezing point of water in degrees Celsius?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 12,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.24e-05
+   },
+   "ms": {
+    "small": 2697,
+    "large": 950
+   }
+  },
+  {
+   "q": "Which keyword defines a function in Python?",
+   "level": "easy",
+   "rules": 30,
+   "learned": 22,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 1.74e-05
+   },
+   "ms": {
+    "small": 1810,
+    "large": 743
+   }
+  },
+  {
+   "q": "Which SQL keyword removes duplicate rows from a SELECT result?",
+   "level": "easy",
+   "rules": 32,
+   "learned": 25,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.8e-05
+   },
+   "ms": {
+    "small": 1934,
+    "large": 893
+   }
+  },
+  {
+   "q": "In Python, what does len(\"hello\") return?",
+   "level": "easy",
+   "rules": 29,
+   "learned": 21,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.7899999999999997e-05
+   },
+   "ms": {
+    "small": 6270,
+    "large": 917
+   }
+  },
+  {
+   "q": "Which HTTP status code means \"Not Found\"?",
+   "level": "easy",
+   "rules": 30,
+   "learned": 22,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.97e-05
+   },
+   "ms": {
+    "small": 1550,
+    "large": 890
+   }
+  },
+  {
+   "q": "Which language is spoken in Austria as the main official language?",
+   "level": "easy",
+   "rules": 8,
+   "learned": 18,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.23e-05
+   },
+   "ms": {
+    "small": 2894,
+    "large": 807
+   }
+  },
+  {
+   "q": "How many continents are there, using the seven-continent model?",
+   "level": "easy",
+   "rules": 6,
+   "learned": 16,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.12e-05
+   },
+   "ms": {
+    "small": 8339,
+    "large": 811
+   }
+  },
+  {
+   "q": "What is the currency of Japan?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.46e-05
+   },
+   "ms": {
+    "small": 2875,
+    "large": 762
+   }
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 9,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.6899999999999996e-05
+   },
+   "ms": {
+    "small": 2795,
+    "large": 844
+   }
+  },
+  {
+   "q": "Which organ pumps blood around the human body?",
+   "level": "easy",
+   "rules": 6,
+   "learned": 15,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.1e-05
+   },
+   "ms": {
+    "small": 1802,
+    "large": 864
+   }
+  },
+  {
+   "q": "What is the smallest prime number?",
+   "level": "easy",
+   "rules": 0,
+   "learned": 10,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.5600000000000004e-05
+   },
+   "ms": {
+    "small": 1579,
+    "large": 1018
+   }
+  },
+  {
+   "q": "A shirt costs 800 rupees after a 20% discount. What was the original price in rupees?",
+   "level": "medium",
+   "rules": 36,
+   "learned": 39,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.9100000000000003e-05
+   },
+   "ms": {
+    "small": 17245,
+    "large": 900
+   }
+  },
+  {
+   "q": "A train leaves at 9:40 and arrives at 13:15 the same day. How many minutes does the trip take?",
+   "level": "medium",
+   "rules": 13,
+   "learned": 40,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 7.72e-05
+   },
+   "ms": {
+    "small": 16124,
+    "large": 1121
+   }
+  },
+  {
+   "q": "The average of five numbers is 18. Four of them are 12, 20, 15 and 22. What is the fifth number?",
+   "level": "medium",
+   "rules": 40,
+   "learned": 47,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.6299999999999994e-05
+   },
+   "ms": {
+    "small": 16929,
+    "large": 1038
+   }
+  },
+  {
+   "q": "A bag has 5 red and 7 blue balls. Two are drawn without replacement. What is the probability that both are red, as a fraction?",
+   "level": "medium",
+   "rules": 43,
+   "learned": 54,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.35e-05
+   },
+   "ms": {
+    "small": 16645,
+    "large": 897
+   }
+  },
+  {
+   "q": "What is 17 * 23 - 45?",
+   "level": "medium",
+   "rules": 15,
+   "learned": 20,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.09e-05
+   },
+   "ms": {
+    "small": 4736,
+    "large": 802
+   }
+  },
+  {
+   "q": "A car travels 150 km at 50 km/h and then 150 km at 75 km/h. What is its average speed for the whole trip in km/h?",
+   "level": "medium",
+   "rules": 65,
+   "learned": 44,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 5.1200000000000004e-05
+   },
+   "ms": {
+    "small": 17852,
+    "large": 867
+   }
+  },
+  {
+   "q": "Calculate the simple interest in rupees on 12,000 rupees at 7% a year for 3 years.",
+   "level": "medium",
+   "rules": 36,
+   "learned": 39,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.05e-05
+   },
+   "ms": {
+    "small": 13474,
+    "large": 1317
+   }
+  },
+  {
+   "q": "If 6 workers build a wall in 10 days, how many days would 4 workers take at the same rate?",
+   "level": "medium",
+   "rules": 14,
+   "learned": 41,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.48e-05
+   },
+   "ms": {
+    "small": 12425,
+    "large": 786
+   }
+  },
+  {
+   "q": "What does this Python code print? print([x * 2 for x in range(5) if x % 2])",
+   "level": "medium",
+   "rules": 37,
+   "learned": 49,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.49e-05
+   },
+   "ms": {
+    "small": 2941,
+    "large": 1020
+   }
+  },
+  {
+   "q": "What does this Python code print? def f(x, a=[]): a.append(x); return len(a)\nf(1); f(2); print(f(3))",
+   "level": "medium",
+   "rules": 36,
+   "learned": 46,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001125
+   },
+   "ms": {
+    "small": 2695,
+    "large": 1431
+   }
+  },
+  {
+   "q": "What does this Python code print? print(\"banana\".count(\"an\") + len(set(\"banana\")))",
+   "level": "medium",
+   "rules": 31,
+   "learned": 24,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 7.82e-05
+   },
+   "ms": {
+    "small": 9913,
+    "large": 1188
+   }
+  },
+  {
+   "q": "What does this JavaScript code print? console.log(typeof null)",
+   "level": "medium",
+   "rules": 31,
+   "learned": 23,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.91e-05
+   },
+   "ms": {
+    "small": 1713,
+    "large": 1247
+   }
+  },
+  {
+   "q": "In Python, what is the value of -7 // 2?",
+   "level": "medium",
+   "rules": 32,
+   "learned": 38,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.07e-05
+   },
+   "ms": {
+    "small": 2075,
+    "large": 831
+   }
+  },
+  {
+   "q": "What is the time complexity of binary search on a sorted array of n items, in big O notation?",
+   "level": "medium",
+   "rules": 0,
+   "learned": 20,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 5.73e-05
+   },
+   "ms": {
+    "small": 2294,
+    "large": 1023
+   }
+  },
+  {
+   "q": "Which SQL clause filters groups after GROUP BY?",
+   "level": "medium",
+   "rules": 31,
+   "learned": 23,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 2.75e-05
+   },
+   "ms": {
+    "small": 1652,
+    "large": 781
+   }
+  },
+  {
+   "q": "Asha is older than Ravi. Ravi is older than Meera. Kiran is younger than Meera. Who is the second oldest?",
+   "level": "medium",
+   "rules": 14,
+   "learned": 28,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 6.94e-05
+   },
+   "ms": {
+    "small": 11288,
+    "large": 1114
+   }
+  },
+  {
+   "q": "If all bloops are razzies and all razzies are lazzies, are all bloops definitely lazzies? Answer yes or no.",
+   "level": "medium",
+   "rules": 13,
+   "learned": 27,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.47e-05
+   },
+   "ms": {
+    "small": 7506,
+    "large": 890
+   }
+  },
+  {
+   "q": "Some cats are black. All black things absorb heat. Does it follow that all cats absorb heat? Answer yes or no.",
+   "level": "medium",
+   "rules": 15,
+   "learned": 30,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 8.25e-05
+   },
+   "ms": {
+    "small": 4377,
+    "large": 1574
+   }
+  },
+  {
+   "q": "What day of the week comes 100 days after a Tuesday?",
+   "level": "medium",
+   "rules": 8,
+   "learned": 28,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.8e-05
+   },
+   "ms": {
+    "small": 7887,
+    "large": 1692
+   }
+  },
+  {
+   "q": "What is the next number in the sequence 2, 6, 12, 20, 30?",
+   "level": "medium",
+   "rules": 0,
+   "learned": 24,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 9.659999999999999e-05
+   },
+   "ms": {
+    "small": 6482,
+    "large": 1551
+   }
+  },
+  {
+   "q": "Convert the binary number 101101 to decimal.",
+   "level": "medium",
+   "rules": 5,
+   "learned": 23,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 6.62e-05
+   },
+   "ms": {
+    "small": 13927,
+    "large": 1090
+   }
+  },
+  {
+   "q": "How many letters \"r\" are in the word \"strawberry\"?",
+   "level": "medium",
+   "rules": 6,
+   "learned": 16,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 5.49e-05
+   },
+   "ms": {
+    "small": 3636,
+    "large": 1161
+   }
+  },
+  {
+   "q": "A phone plan costs 299 per month plus 2 per extra minute. The bill was 385. How many extra minutes were used?",
+   "level": "medium",
+   "rules": 37,
+   "learned": 34,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 5.2600000000000005e-05
+   },
+   "ms": {
+    "small": 10429,
+    "large": 984
+   }
+  },
+  {
+   "q": "A recipe for 4 people needs 300 g of rice. How many grams are needed for 14 people?",
+   "level": "medium",
+   "rules": 13,
+   "learned": 38,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.08e-05
+   },
+   "ms": {
+    "small": 8689,
+    "large": 885
+   }
+  },
+  {
+   "q": "A rectangle has a perimeter of 46 cm and a length of 15 cm. What is its area in square cm?",
+   "level": "medium",
+   "rules": 15,
+   "learned": 43,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.22e-05
+   },
+   "ms": {
+    "small": 18696,
+    "large": 903
+   }
+  },
+  {
+   "q": "What is the median of 9, 3, 14, 7, 11, 2?",
+   "level": "medium",
+   "rules": 0,
+   "learned": 21,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 6.14e-05
+   },
+   "ms": {
+    "small": 11027,
+    "large": 1022
+   }
+  },
+  {
+   "q": "How many different ways can the letters of the word LEVEL be arranged?",
+   "level": "medium",
+   "rules": 9,
+   "learned": 20,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 5.38e-05
+   },
+   "ms": {
+    "small": 13400,
+    "large": 969
+   }
+  },
+  {
+   "q": "A price rises by 10% and then falls by 10%. What percent of the original price is the final price?",
+   "level": "medium",
+   "rules": 61,
+   "learned": 35,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.1e-05
+   },
+   "ms": {
+    "small": 10279,
+    "large": 940
+   }
+  },
+  {
+   "q": "Which is larger, 5/8 or 7/12?",
+   "level": "medium",
+   "rules": 29,
+   "learned": 25,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 8.779999999999999e-05
+   },
+   "ms": {
+    "small": 8931,
+    "large": 1317
+   }
+  },
+  {
+   "q": "A shop sells pens at 3 for 20 rupees. How many rupees do 27 pens cost?",
+   "level": "medium",
+   "rules": 11,
+   "learned": 35,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.39e-05
+   },
+   "ms": {
+    "small": 9676,
+    "large": 800
+   }
+  },
+  {
+   "q": "Three friends split a bill. Asha pays twice what Ravi pays, and Ravi pays 50 less than Meera. The total is 850. How much does Ravi pay?",
+   "level": "hard",
+   "rules": 19,
+   "learned": 53,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001087
+   },
+   "ms": {
+    "small": 17856,
+    "large": 1305
+   }
+  },
+  {
+   "q": "How many positive integers less than 1000 are divisible by 7 but not by 11?",
+   "level": "hard",
+   "rules": 11,
+   "learned": 34,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 7.02e-05
+   },
+   "ms": {
+    "small": 15923,
+    "large": 1145
+   }
+  },
+  {
+   "q": "What is the remainder when 7^100 is divided by 13?",
+   "level": "hard",
+   "rules": 17,
+   "learned": 23,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.000163
+   },
+   "ms": {
+    "small": 113656,
+    "large": 1872
+   }
+  },
+  {
+   "q": "How many trailing zeros does 125! have?",
+   "level": "hard",
+   "rules": 5,
+   "learned": 23,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 6.55e-05
+   },
+   "ms": {
+    "small": 12001,
+    "large": 972
+   }
+  },
+  {
+   "q": "Two fair dice are rolled. Given that the sum is at least 9, what is the probability that at least one die shows a 6? Give a fraction.",
+   "level": "hard",
+   "rules": 45,
+   "learned": 59,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001032
+   },
+   "ms": {
+    "small": 42215,
+    "large": 1218
+   }
+  },
+  {
+   "q": "A disease affects 1% of people. A test is right 95% of the time for sick people and right 90% of the time for healthy people. Someone tests positive. What is the probability in percent that they are sick, to one decimal place?",
+   "level": "hard",
+   "rules": 50,
+   "learned": 76,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001564
+   },
+   "ms": {
+    "small": 43697,
+    "large": 1722
+   }
+  },
+  {
+   "q": "How many ways can 5 people sit in a row if two of them, Asha and Ravi, refuse to sit next to each other?",
+   "level": "hard",
+   "rules": 17,
+   "learned": 48,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 7.6e-05
+   },
+   "ms": {
+    "small": 22830,
+    "large": 1145
+   }
+  },
+  {
+   "q": "What is the sum of all prime numbers below 60?",
+   "level": "hard",
+   "rules": 0,
+   "learned": 20,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001167
+   },
+   "ms": {
+    "small": 9342,
+    "large": 1388
+   }
+  },
+  {
+   "q": "How many integers from 1 to 500 have digits that add up to 10?",
+   "level": "hard",
+   "rules": 10,
+   "learned": 32,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0003198
+   },
+   "ms": {
+    "small": 24843,
+    "large": 3100
+   }
+  },
+  {
+   "q": "Pipe A fills a tank in 6 hours, pipe B fills it in 8 hours, and a drain empties it in 12 hours. All three are open and the tank starts empty. How many hours does it take to fill? Give a fraction or a decimal.",
+   "level": "hard",
+   "rules": 25,
+   "learned": 72,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0002327
+   },
+   "ms": {
+    "small": 35266,
+    "large": 2937
+   }
+  },
+  {
+   "q": "What does this Python code print?\nx = [1, 2, 3]\ny = x\ny += [4]\nx = x + [5]\nprint(len(x), len(y))",
+   "level": "hard",
+   "rules": 42,
+   "learned": 60,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001385
+   },
+   "ms": {
+    "small": 3630,
+    "large": 1691
+   }
+  },
+  {
+   "q": "What does this Python code print?\nfs = [lambda: i * i for i in range(4)]\nprint(sum(f() for f in fs))",
+   "level": "hard",
+   "rules": 40,
+   "learned": 55,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 7.53e-05
+   },
+   "ms": {
+    "small": 2632,
+    "large": 1210
+   }
+  },
+  {
+   "q": "What does this Python code print?\ndef g(n):\n    return n if n < 2 else g(n - 1) + 2 * g(n - 2)\nprint(g(9))",
+   "level": "hard",
+   "rules": 43,
+   "learned": 62,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0002037
+   },
+   "ms": {
+    "small": 3084,
+    "large": 2125
+   }
+  },
+  {
+   "q": "What does this Python code print?\na = 0\nfor i in range(1, 20):\n    if i % 3 == 0:\n        continue\n    if i > 14:\n        break\n    a += i\nprint(a)",
+   "level": "hard",
+   "rules": 46,
+   "learned": 69,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.00017219999999999998
+   },
+   "ms": {
+    "small": 3410,
+    "large": 1961
+   }
+  },
+  {
+   "q": "What does this JavaScript code print? console.log([10, 9, 8, 1].sort().join(\"-\"))",
+   "level": "hard",
+   "rules": 32,
+   "learned": 38,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.000134
+   },
+   "ms": {
+    "small": 3660,
+    "large": 1642
+   }
+  },
+  {
+   "q": "A table has 10 rows. The column \"bonus\" is NULL in 4 rows, 0 in 3 rows and 100 in 3 rows. In SQL, what does SELECT AVG(bonus) return?",
+   "level": "hard",
+   "rules": 45,
+   "learned": 68,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001009
+   },
+   "ms": {
+    "small": 5904,
+    "large": 1341
+   }
+  },
+  {
+   "q": "Table A has 4 rows with key values 1, 1, 2, 3. Table B has 5 rows with key values 1, 1, 1, 2, 4. How many rows does A LEFT JOIN B on the key return?",
+   "level": "hard",
+   "rules": 25,
+   "learned": 68,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001447
+   },
+   "ms": {
+    "small": 32156,
+    "large": 1923
+   }
+  },
+  {
+   "q": "A says \"B is lying.\" B says \"C is lying.\" C says \"A and B are both lying.\" Exactly one of them tells the truth. Who tells the truth?",
+   "level": "hard",
+   "rules": 20,
+   "learned": 42,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0002154
+   },
+   "ms": {
+    "small": 10520,
+    "large": 2386
+   }
+  },
+  {
+   "q": "Five runners finished a race. Dev finished before Esha but after Farah. Gita finished right after Esha. Hari finished before Farah. Who finished third?",
+   "level": "hard",
+   "rules": 17,
+   "learned": 34,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001177
+   },
+   "ms": {
+    "small": 17120,
+    "large": 1380
+   }
+  },
+  {
+   "q": "What is the area of a triangle with sides 13, 14 and 15?",
+   "level": "hard",
+   "rules": 0,
+   "learned": 24,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.93e-05
+   },
+   "ms": {
+    "small": 19132,
+    "large": 1056
+   }
+  },
+  {
+   "q": "What day of the week was 29 February 2000?",
+   "level": "hard",
+   "rules": 6,
+   "learned": 25,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.000116
+   },
+   "ms": {
+    "small": 2354,
+    "large": 1532
+   }
+  },
+  {
+   "q": "How many days are there from 17 March 2023 to 5 November 2024, not counting the start date?",
+   "level": "hard",
+   "rules": 13,
+   "learned": 38,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0003266
+   },
+   "ms": {
+    "small": 6394,
+    "large": 3058
+   }
+  },
+  {
+   "q": "What is the smallest positive integer that leaves remainder 2 when divided by 3, 3 when divided by 5, and 2 when divided by 7?",
+   "level": "hard",
+   "rules": 3,
+   "learned": 40,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001734
+   },
+   "ms": {
+    "small": 5404,
+    "large": 1997
+   }
+  },
+  {
+   "q": "Solve for the positive value of x: x^2 - 5x - 84 = 0.",
+   "level": "hard",
+   "rules": 35,
+   "learned": 36,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 3.78e-05
+   },
+   "ms": {
+    "small": 12454,
+    "large": 880
+   }
+  },
+  {
+   "q": "10,000 rupees earns 8% yearly interest, compounded every six months. How much is it worth after 2 years, to the nearest rupee?",
+   "level": "hard",
+   "rules": 40,
+   "learned": 49,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001172
+   },
+   "ms": {
+    "small": 27306,
+    "large": 1603
+   }
+  },
+  {
+   "q": "How many subsets of {1, 2, 3, 4, 5, 6, 7, 8} have a sum of 12?",
+   "level": "hard",
+   "rules": 12,
+   "learned": 37,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0004074
+   },
+   "ms": {
+    "small": 25826,
+    "large": 3754
+   }
+  },
+  {
+   "q": "A snail climbs 5 m up a 23 m wall each day and slides back 2 m each night. On which day does it reach the top?",
+   "level": "hard",
+   "rules": 19,
+   "learned": 53,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001582
+   },
+   "ms": {
+    "small": 16684,
+    "large": 2018
+   }
+  },
+  {
+   "q": "What is the angle in degrees between the hour and minute hands of a clock at 3:40?",
+   "level": "hard",
+   "rules": 0,
+   "learned": 29,
+   "small": true,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 0.0001104
+   },
+   "ms": {
+    "small": 22073,
+    "large": 1440
+   }
+  },
+  {
+   "q": "A fair coin is tossed 6 times. What is the probability of getting exactly 4 heads? Give a fraction.",
+   "level": "hard",
+   "rules": 38,
+   "learned": 44,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 4.24e-05
+   },
+   "ms": {
+    "small": 24635,
+    "large": 1507
+   }
+  },
+  {
+   "q": "What is 48271 * 367?",
+   "level": "hard",
+   "rules": 14,
+   "learned": 18,
+   "small": false,
+   "large": true,
+   "cost": {
+    "small": 0.0,
+    "large": 8.51e-05
+   },
+   "ms": {
+    "small": 3331,
+    "large": 1390
+   }
+  }
+ ]
+}

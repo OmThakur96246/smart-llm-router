@@ -1,0 +1,100 @@
+{"id": "q001", "level": "easy", "q": "What is the capital of Karnataka?", "answers": ["Bengaluru", "Bangalore"]}
+{"id": "q002", "level": "easy", "q": "Who wrote the play Hamlet?", "answers": ["William Shakespeare", "Shakespeare"]}
+{"id": "q003", "level": "easy", "q": "What is the chemical symbol for gold?", "answers": ["Au"]}
+{"id": "q004", "level": "easy", "q": "Is a tomato botanically a fruit or a vegetable?", "answers": ["fruit"]}
+{"id": "q005", "level": "easy", "q": "How many days are there in a leap year?", "answers": ["366"]}
+{"id": "q006", "level": "easy", "q": "Translate the English word \"water\" into French.", "answers": ["eau", "l'eau"]}
+{"id": "q007", "level": "easy", "q": "What colour do you get when you mix blue and yellow paint?", "answers": ["green"]}
+{"id": "q008", "level": "easy", "q": "Which planet is known as the Red Planet?", "answers": ["Mars"]}
+{"id": "q009", "level": "easy", "q": "How many sides does a hexagon have?", "answers": ["6"]}
+{"id": "q010", "level": "easy", "q": "What is the opposite of the word \"ancient\"?", "answers": ["modern", "new", "recent", "contemporary"]}
+{"id": "q011", "level": "easy", "q": "Spell this word correctly: recieve", "answers": ["receive"]}
+{"id": "q012", "level": "easy", "q": "What is the largest ocean on Earth?", "answers": ["Pacific", "Pacific Ocean", "the Pacific Ocean"]}
+{"id": "q013", "level": "easy", "q": "In which year did India become independent?", "answers": ["1947"]}
+{"id": "q014", "level": "easy", "q": "What is the plural of \"child\"?", "answers": ["children"]}
+{"id": "q015", "level": "easy", "q": "Which gas do plants take in for photosynthesis?", "answers": ["carbon dioxide", "CO2"]}
+{"id": "q016", "level": "easy", "q": "What is 7 times 8?", "answers": ["56"]}
+{"id": "q017", "level": "easy", "q": "What is 15% of 240?", "answers": ["36"]}
+{"id": "q018", "level": "easy", "q": "How many minutes are there in 3 hours?", "answers": ["180"]}
+{"id": "q019", "level": "easy", "q": "Which language is mainly spoken in Brazil?", "answers": ["Portuguese"]}
+{"id": "q020", "level": "easy", "q": "What is the past tense of \"go\"?", "answers": ["went"]}
+{"id": "q021", "level": "easy", "q": "Is this review positive or negative? \"The battery died after two days and support never replied.\"", "answers": ["negative"]}
+{"id": "q022", "level": "easy", "q": "Is this review positive or negative? \"I was worried about the size, but it fits perfectly and looks great.\"", "answers": ["positive"]}
+{"id": "q023", "level": "easy", "q": "Read this message and say which day the meeting is now on: \"Hi all, the client asked to move Friday's review to Monday because two of their people are travelling. Same time, same link. Please bring the new logo files.\"", "answers": ["Monday"]}
+{"id": "q024", "level": "easy", "q": "From this text, give only the email address: \"For refunds write to help@example.com or call us between 9 and 5 on weekdays.\"", "answers": ["help@example.com"]}
+{"id": "q025", "level": "easy", "q": "From this note, what is the order number? \"Customer called about order 48213, placed on 4 May, and wants it delivered before the 10th.\"", "answers": ["48213"]}
+{"id": "q026", "level": "easy", "q": "What does the abbreviation \"CPU\" stand for?", "answers": ["central processing unit"]}
+{"id": "q027", "level": "easy", "q": "What does HTML stand for?", "answers": ["HyperText Markup Language", "Hyper Text Markup Language"]}
+{"id": "q028", "level": "easy", "q": "Which of these is not a fruit: apple, carrot, mango, banana?", "answers": ["carrot"]}
+{"id": "q029", "level": "easy", "q": "Sort these words alphabetically and give the first one: pear, fig, lemon, cherry.", "answers": ["cherry"]}
+{"id": "q030", "level": "easy", "q": "What is the freezing point of water in degrees Celsius?", "answers": ["0"]}
+{"id": "q031", "level": "easy", "q": "Which keyword defines a function in Python?", "answers": ["def"]}
+{"id": "q032", "level": "easy", "q": "Which SQL keyword removes duplicate rows from a SELECT result?", "answers": ["DISTINCT"]}
+{"id": "q033", "level": "easy", "q": "In Python, what does len(\"hello\") return?", "answers": ["5"]}
+{"id": "q034", "level": "easy", "q": "Which HTTP status code means \"Not Found\"?", "answers": ["404"]}
+{"id": "q035", "level": "easy", "q": "Which language is spoken in Austria as the main official language?", "answers": ["German"]}
+{"id": "q036", "level": "easy", "q": "How many continents are there, using the seven-continent model?", "answers": ["7"]}
+{"id": "q037", "level": "easy", "q": "What is the currency of Japan?", "answers": ["yen", "Japanese yen", "the yen", "the Japanese yen"]}
+{"id": "q038", "level": "easy", "q": "Who painted the Mona Lisa?", "answers": ["Leonardo da Vinci", "da Vinci", "Leonardo"]}
+{"id": "q039", "level": "easy", "q": "Which organ pumps blood around the human body?", "answers": ["heart", "the heart"]}
+{"id": "q040", "level": "easy", "q": "What is the smallest prime number?", "answers": ["2"]}
+{"id": "q041", "level": "medium", "q": "A shirt costs 800 rupees after a 20% discount. What was the original price in rupees?", "answers": ["1000"]}
+{"id": "q042", "level": "medium", "q": "A train leaves at 9:40 and arrives at 13:15 the same day. How many minutes does the trip take?", "answers": ["215"]}
+{"id": "q043", "level": "medium", "q": "The average of five numbers is 18. Four of them are 12, 20, 15 and 22. What is the fifth number?", "answers": ["21"]}
+{"id": "q044", "level": "medium", "q": "A bag has 5 red and 7 blue balls. Two are drawn without replacement. What is the probability that both are red, as a fraction?", "answers": ["5/33"]}
+{"id": "q045", "level": "medium", "q": "What is 17 * 23 - 45?", "answers": ["346"]}
+{"id": "q046", "level": "medium", "q": "A car travels 150 km at 50 km/h and then 150 km at 75 km/h. What is its average speed for the whole trip in km/h?", "answers": ["60"]}
+{"id": "q047", "level": "medium", "q": "Calculate the simple interest in rupees on 12,000 rupees at 7% a year for 3 years.", "answers": ["2520"]}
+{"id": "q048", "level": "medium", "q": "If 6 workers build a wall in 10 days, how many days would 4 workers take at the same rate?", "answers": ["15"]}
+{"id": "q049", "level": "medium", "q": "What does this Python code print? print([x * 2 for x in range(5) if x % 2])", "answers": ["[2, 6]"]}
+{"id": "q050", "level": "medium", "q": "What does this Python code print? def f(x, a=[]): a.append(x); return len(a)\nf(1); f(2); print(f(3))", "answers": ["3"]}
+{"id": "q051", "level": "medium", "q": "What does this Python code print? print(\"banana\".count(\"an\") + len(set(\"banana\")))", "answers": ["5"]}
+{"id": "q052", "level": "medium", "q": "What does this JavaScript code print? console.log(typeof null)", "answers": ["object"]}
+{"id": "q053", "level": "medium", "q": "In Python, what is the value of -7 // 2?", "answers": ["-4"]}
+{"id": "q054", "level": "medium", "q": "What is the time complexity of binary search on a sorted array of n items, in big O notation?", "answers": ["O(log n)", "O(logn)", "O(log2 n)", "O(log(n))"]}
+{"id": "q055", "level": "medium", "q": "Which SQL clause filters groups after GROUP BY?", "answers": ["HAVING"]}
+{"id": "q056", "level": "medium", "q": "Asha is older than Ravi. Ravi is older than Meera. Kiran is younger than Meera. Who is the second oldest?", "answers": ["Ravi"]}
+{"id": "q057", "level": "medium", "q": "If all bloops are razzies and all razzies are lazzies, are all bloops definitely lazzies? Answer yes or no.", "answers": ["yes"]}
+{"id": "q058", "level": "medium", "q": "Some cats are black. All black things absorb heat. Does it follow that all cats absorb heat? Answer yes or no.", "answers": ["no"]}
+{"id": "q059", "level": "medium", "q": "What day of the week comes 100 days after a Tuesday?", "answers": ["Thursday"]}
+{"id": "q060", "level": "medium", "q": "What is the next number in the sequence 2, 6, 12, 20, 30?", "answers": ["42"]}
+{"id": "q061", "level": "medium", "q": "Convert the binary number 101101 to decimal.", "answers": ["45"]}
+{"id": "q062", "level": "medium", "q": "How many letters \"r\" are in the word \"strawberry\"?", "answers": ["3"]}
+{"id": "q063", "level": "medium", "q": "A phone plan costs 299 per month plus 2 per extra minute. The bill was 385. How many extra minutes were used?", "answers": ["43"]}
+{"id": "q064", "level": "medium", "q": "A recipe for 4 people needs 300 g of rice. How many grams are needed for 14 people?", "answers": ["1050"]}
+{"id": "q065", "level": "medium", "q": "A rectangle has a perimeter of 46 cm and a length of 15 cm. What is its area in square cm?", "answers": ["120"]}
+{"id": "q066", "level": "medium", "q": "What is the median of 9, 3, 14, 7, 11, 2?", "answers": ["8"]}
+{"id": "q067", "level": "medium", "q": "How many different ways can the letters of the word LEVEL be arranged?", "answers": ["30"]}
+{"id": "q068", "level": "medium", "q": "A price rises by 10% and then falls by 10%. What percent of the original price is the final price?", "answers": ["99"]}
+{"id": "q069", "level": "medium", "q": "Which is larger, 5/8 or 7/12?", "answers": ["5/8"]}
+{"id": "q070", "level": "medium", "q": "A shop sells pens at 3 for 20 rupees. How many rupees do 27 pens cost?", "answers": ["180"]}
+{"id": "q071", "level": "hard", "q": "Three friends split a bill. Asha pays twice what Ravi pays, and Ravi pays 50 less than Meera. The total is 850. How much does Ravi pay?", "answers": ["200"]}
+{"id": "q072", "level": "hard", "q": "How many positive integers less than 1000 are divisible by 7 but not by 11?", "answers": ["130"]}
+{"id": "q073", "level": "hard", "q": "What is the remainder when 7^100 is divided by 13?", "answers": ["9"]}
+{"id": "q074", "level": "hard", "q": "How many trailing zeros does 125! have?", "answers": ["31"]}
+{"id": "q075", "level": "hard", "q": "Two fair dice are rolled. Given that the sum is at least 9, what is the probability that at least one die shows a 6? Give a fraction.", "answers": ["7/10"]}
+{"id": "q076", "level": "hard", "q": "A disease affects 1% of people. A test is right 95% of the time for sick people and right 90% of the time for healthy people. Someone tests positive. What is the probability in percent that they are sick, to one decimal place?", "answers": ["8.8"]}
+{"id": "q077", "level": "hard", "q": "How many ways can 5 people sit in a row if two of them, Asha and Ravi, refuse to sit next to each other?", "answers": ["72"]}
+{"id": "q078", "level": "hard", "q": "What is the sum of all prime numbers below 60?", "answers": ["440"]}
+{"id": "q079", "level": "hard", "q": "How many integers from 1 to 500 have digits that add up to 10?", "answers": ["43"]}
+{"id": "q080", "level": "hard", "q": "Pipe A fills a tank in 6 hours, pipe B fills it in 8 hours, and a drain empties it in 12 hours. All three are open and the tank starts empty. How many hours does it take to fill? Give a fraction or a decimal.", "answers": ["24/5"]}
+{"id": "q081", "level": "hard", "q": "What does this Python code print?\nx = [1, 2, 3]\ny = x\ny += [4]\nx = x + [5]\nprint(len(x), len(y))", "answers": ["5 4", "(5, 4)", "5, 4"]}
+{"id": "q082", "level": "hard", "q": "What does this Python code print?\nfs = [lambda: i * i for i in range(4)]\nprint(sum(f() for f in fs))", "answers": ["36"]}
+{"id": "q083", "level": "hard", "q": "What does this Python code print?\ndef g(n):\n    return n if n < 2 else g(n - 1) + 2 * g(n - 2)\nprint(g(9))", "answers": ["171"]}
+{"id": "q084", "level": "hard", "q": "What does this Python code print?\na = 0\nfor i in range(1, 20):\n    if i % 3 == 0:\n        continue\n    if i > 14:\n        break\n    a += i\nprint(a)", "answers": ["75"]}
+{"id": "q085", "level": "hard", "q": "What does this JavaScript code print? console.log([10, 9, 8, 1].sort().join(\"-\"))", "answers": ["1-10-8-9"]}
+{"id": "q086", "level": "hard", "q": "A table has 10 rows. The column \"bonus\" is NULL in 4 rows, 0 in 3 rows and 100 in 3 rows. In SQL, what does SELECT AVG(bonus) return?", "answers": ["50"]}
+{"id": "q087", "level": "hard", "q": "Table A has 4 rows with key values 1, 1, 2, 3. Table B has 5 rows with key values 1, 1, 1, 2, 4. How many rows does A LEFT JOIN B on the key return?", "answers": ["8"]}
+{"id": "q088", "level": "hard", "q": "A says \"B is lying.\" B says \"C is lying.\" C says \"A and B are both lying.\" Exactly one of them tells the truth. Who tells the truth?", "answers": ["B"]}
+{"id": "q089", "level": "hard", "q": "Five runners finished a race. Dev finished before Esha but after Farah. Gita finished right after Esha. Hari finished before Farah. Who finished third?", "answers": ["Dev"]}
+{"id": "q090", "level": "hard", "q": "What is the area of a triangle with sides 13, 14 and 15?", "answers": ["84"]}
+{"id": "q091", "level": "hard", "q": "What day of the week was 29 February 2000?", "answers": ["Tuesday"]}
+{"id": "q092", "level": "hard", "q": "How many days are there from 17 March 2023 to 5 November 2024, not counting the start date?", "answers": ["599"]}
+{"id": "q093", "level": "hard", "q": "What is the smallest positive integer that leaves remainder 2 when divided by 3, 3 when divided by 5, and 2 when divided by 7?", "answers": ["23"]}
+{"id": "q094", "level": "hard", "q": "Solve for the positive value of x: x^2 - 5x - 84 = 0.", "answers": ["12"]}
+{"id": "q095", "level": "hard", "q": "10,000 rupees earns 8% yearly interest, compounded every six months. How much is it worth after 2 years, to the nearest rupee?", "answers": ["11699"]}
+{"id": "q096", "level": "hard", "q": "How many subsets of {1, 2, 3, 4, 5, 6, 7, 8} have a sum of 12?", "answers": ["10"]}
+{"id": "q097", "level": "hard", "q": "A snail climbs 5 m up a 23 m wall each day and slides back 2 m each night. On which day does it reach the top?", "answers": ["7"]}
+{"id": "q098", "level": "hard", "q": "What is the angle in degrees between the hour and minute hands of a clock at 3:40?", "answers": ["130"]}
+{"id": "q099", "level": "hard", "q": "A fair coin is tossed 6 times. What is the probability of getting exactly 4 heads? Give a fraction.", "answers": ["15/64"]}
+{"id": "q100", "level": "hard", "q": "What is 48271 * 367?", "answers": ["17715457"]}

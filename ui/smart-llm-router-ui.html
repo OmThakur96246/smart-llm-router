@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Smart LLM router</title>
+<meta name="claude:search" content="An interactive console for an LLM router with three model sizes. Type a prompt and follow its trace through cache, router, retries and fallback; compare rules, a trained classifier and a cascade on 24 test questions; auto-tune for the lowest cost; stream traffic with outages, budgets and a circuit breaker. Mint, black and white. Shows real data when its local API serves it. Also known as a model gateway, AI proxy or LLM observability dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0e0c;--mute:#56605a;--line:#d3dad6;--field:#b8f5d0;--soft:#eefaf3;--on:#0b0e0c;--onx:#fff;--fm:#2c4a39;--s:#7fd6a4;--m:#2f8a5b;--l:#0b0e0c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c0e0d;--ink:#eaf6ef;--mute:#a3b0a9;--line:#2f3733;--field:#123a28;--soft:#151a17;--on:#b8f5d0;--onx:#0b0e0c;--fm:#a9d3bb;--s:#2f7d56;--m:#7fd6a4;--l:#eaf6ef}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0e0d;--ink:#eaf6ef;--mute:#a3b0a9;--line:#2f3733;--field:#123a28;--soft:#151a17;--on:#b8f5d0;--onx:#0b0e0c;--fm:#a9d3bb;--s:#2f7d56;--m:#7fd6a4;--l:#eaf6ef}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding:clamp(24px,3.4vw,44px) clamp(16px,4vw,48px)}.field{background:var(--field)}.soft{background:var(--soft)}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}h3{font-size:16px;margin:0 0 8px}
+p{margin:0;max-width:68ch}.sm{font-size:14px}.mute{color:var(--mute)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:6px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.main{background:var(--on);color:var(--onx);border-color:var(--on);font-weight:700}
+input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--on);margin:0}input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--on);margin:0 8px 0 0;vertical-align:-4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}label{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stackv{display:grid;gap:16px;align-content:start}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font-size:14px}svg .t{fill:var(--mute);font-size:13px}svg .g{stroke:var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mute);font-size:14px}.scroll{overflow-x:auto}
+pre{overflow:auto;max-height:380px;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px;margin:0 0 10px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:18px!important}header button{margin-left:auto}#mode{color:var(--fm)}
+nav{display:flex;gap:4px;overflow-x:auto;width:100%}nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:6px 6px 0 0;font-weight:500;min-height:44px;outline-offset:-3px}nav a[aria-current]{background:var(--bg);font-weight:700}
+.bar0{padding-bottom:0!important}
+</style>
+<div class="field"><header class="in bar0"><div><h1>Smart LLM router</h1><div class="sm" id="mode">Demo mode. Models, prices and answers are simulated.</div></div><button id="theme" type="button">Dark mode</button>
+<nav aria-label="Views"><a href="#playground">Playground</a><a href="#evaluate">Evaluate</a><a href="#traffic">Traffic</a><a href="#models">Models and rules</a><a href="#connect">Connect</a></nav></header></div>
+
+<style>
+#q{width:100%;min-height:104px;resize:vertical;font-size:18px;display:block;margin:6px 0 10px}#ex button{font-size:14px;padding:6px 12px;border-color:var(--line)}
+#meter{position:relative;height:14px;background:var(--line);border-radius:7px;margin:8px 0 32px}#fill{height:100%;background:var(--on);border-radius:7px;transition:width .25s;width:0}#meter span{position:absolute;top:-5px;height:24px;border-left:3px solid var(--ink)}#meter span i{position:absolute;top:25px;transform:translateX(-50%);font-size:13px;font-style:normal}
+#why{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;min-height:24px;font-size:15px}
+.node{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}.wire{fill:none;stroke:var(--mute);stroke-width:2;opacity:.45}.wire.lit{stroke:var(--ink);stroke-width:4;opacity:1}.lit>.node{fill:var(--field);stroke:var(--ink);stroke-width:2}.end>.node{fill:var(--on);stroke:var(--on)}.end>text{fill:var(--onx)}.next>.node{stroke:var(--ink);stroke-width:3;stroke-dasharray:6 4}.nt{font-weight:700;font-size:15px}.ns{font-size:13px}
+#out b.big{font:700 26px/1.15 "Space Grotesk",sans-serif;display:block;margin-bottom:4px}#ans{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.tr{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px;padding:5px 0;border-bottom:1px solid var(--line)}.tr small{display:block;font-size:13px;color:var(--mute)}.tr div{position:relative;height:16px}.tr i{position:absolute;height:100%;min-width:3px;background:var(--on);border-radius:0 4px 4px 0}.tr.bad i{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px);border:1px solid var(--ink)}.tr>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.tr{grid-template-columns:8em minmax(0,1fr) 3.6em}}
+</style>
+<main id="v-playground" class="view"><div class="in"><div class="two"><form id="ask"><label for="q"><b>Type a prompt</b></label><textarea id="q" maxlength="8000">Compare SQL and NoSQL for a payments app, then explain which one you would choose and why.</textarea>
+ <div class="row"><button class="main" id="send">Send prompt</button><button type="button" id="again">Send it again</button></div>
+ <label style="margin:16px 0" class="sm">Routing strategy<select id="strategy" style="display:block;width:100%;margin-top:4px"><option value="rules">Rules: score the prompt with fixed points</option><option value="learned">Classifier: learned from the test questions</option><option value="cascade" data-demo>Cascade: try small first, move up if unsure</option><option value="large">Always use the large model</option></select></label>
+ <p class="sm" style="margin-bottom:6px">Or try one:</p><div class="row" id="ex"></div></form>
+ <div><h3 id="sc"></h3><div id="meter"><div id="fill"></div><span id="ma"><i>medium</i></span><span id="mb"><i>large</i></span></div><ul id="why"></ul><svg id="map" role="img" aria-label="Path of the prompt through the cache and router to a model" style="margin-top:16px"></svg></div></div></div>
+ <div class="soft"><div class="in two"><div id="out" aria-live="polite"></div><div><h3>Trace: where the time went</h3><div id="trace"></div></div></div></div>
+</main>
+
+<style>
+#cmp tr.on{background:var(--field)}#cmp td:first-child,#cmp th:first-child{padding-left:10px}#cmp button{border:0;background:none;padding:0;min-height:32px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+#cloud{height:340px;cursor:crosshair;touch-action:pan-y}#cloud .c{fill:var(--mute);opacity:.35}#cloud .f{fill:none;stroke:var(--ink);stroke-width:2}#cloud .d{fill:var(--bg);stroke:var(--ink);stroke-width:2}#cloud .now{fill:var(--on);stroke:var(--ink);stroke-width:2}#cloud .h{fill:var(--field);stroke:var(--ink);stroke-width:2}#cloud text{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}#ctip{min-height:42px}#cmp td,#log td{vertical-align:middle}#log{max-height:560px;overflow-y:auto;margin-top:10px}
+#tune{background:var(--field);padding:18px;border-radius:6px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}summary::before{content:"+";width:20px}details[open]>summary::before{content:"–"}
+#qs{max-height:440px;overflow-y:auto;margin-top:12px;border-top:2px solid var(--ink)}#qs button{display:grid;grid-template-columns:minmax(0,1fr) 3em 9em 7em;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-size:15px;outline-offset:-3px}#qs button:hover{background:var(--soft)}#qs .x{font-weight:700}
+@media(max-width:620px){#qs button{grid-template-columns:2em minmax(0,1fr) 6em}#qs button span:first-child{grid-column:1/-1}#cmp{font-size:14px}}
+</style>
+<main id="v-evaluate" class="view" hidden><div class="in"><h2 id="find"></h2><p class="mute" id="about">24 made-up questions with sample results for each model. The classifier is really trained in this page and tested on questions it hasn't seen (leave-one-out).</p>
+ <div id="ev"><div class="scroll" style="margin-top:20px"><table id="cmp"><thead><tr><th>Strategy<th>Correct<th>Cost per 1,000<th>Average time<th>Slowest 5%<th>Sent too low<th>Sent too high</thead><tbody></tbody></table></div>
+ <div class="two" style="margin-top:32px"><div class="stackv"><div id="limits" class="stackv"><label data-demo>Use the medium model from difficulty <b id="av"></b><input type="range" id="a" min="0" max="101"></label><label>Use the large model from difficulty <b id="bv"></b><input type="range" id="b" min="0" max="101"></label></div>
+  <label id="cbox">Move up when the model's confidence is below <b id="cv"></b><input type="range" id="conf" min="0" max="100"></label>
+  <p id="wrong"></p>
+  <div id="tune"><h3>Find the cheapest setup</h3><label>Get at least <b id="gv"></b> of <span id="gn">24</span> right<input type="range" id="goal" min="10" max="23" value="21"></label><button class="main" id="auto" style="margin-top:8px">Find and apply it</button><p class="sm" id="tuned" style="margin-top:10px" aria-live="polite">Searches every strategy and limit.</p></div></div>
+ <div><h3>Settings for the <span id="cs"></span> strategy</h3><svg id="cloud" role="img" aria-label="Correct answers against cost for every setting"></svg><p class="sm" id="ctip"></p></div></div>
+ <details style="margin-top:18px"><summary>See all <span id="qn" style="margin:0 .3em">24</span> questions and where they went</summary><label class="sm">Show <select id="qf"><option value="">All questions</option><option value="low">Wrong because it was sent too low</option><option value="high">Right, but a smaller model would do</option></select></label><div id="qs"></div></details></div>
+</div></main>
+
+<style>
+#kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin:24px 0}#kpi b{font:700 clamp(25px,3vw,38px)/1.1 "Space Grotesk",sans-serif;display:block}
+#spend,#lat{height:220px}#spend .a{fill:none;stroke:var(--ink);stroke-width:3}#spend .b{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4}#lat rect{fill:var(--on)}#lat .p{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+#share{display:flex;gap:2px;height:34px;margin-bottom:8px}#share i{border-radius:3px;transition:width .3s}#sharel{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}#sharel i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+#log tbody tr{cursor:pointer}#log tbody tr:hover{background:var(--soft)}#log td:first-child{width:45%;overflow-wrap:anywhere}#log button{border:0;background:none;padding:0;min-height:28px;text-align:left;font-size:15px}
+#note:not(:empty){background:var(--field);padding:12px 16px;border-radius:6px;margin-top:16px;max-width:none}
+@media(max-width:700px){#kpi{grid-template-columns:repeat(2,minmax(0,1fr))}#log{font-size:14px}}
+</style>
+<main id="v-traffic" class="view" hidden><div class="in"><div class="row" style="justify-content:space-between"><h2 id="th">Live traffic</h2><div class="row" data-demo><button class="main" id="play">Start traffic</button><select id="rate" aria-label="Traffic speed"><option value="600">Slow</option><option value="200" selected>Normal</option><option value="60">Fast</option></select><button id="clear">Clear</button></div></div>
+ <p class="mute" id="tabout">Sample prompts flow through your current setup. While it runs, open Models and rules and break one.</p><p id="note" aria-live="polite"></p>
+ <div id="kpi"></div><h3>Who answered</h3><div id="share"></div><div id="sharel"></div>
+ <div class="two" style="margin-top:32px"><div><h3>Total spend</h3><svg id="spend" role="img" aria-label="Total spend with routing against always using the large model"></svg></div><div><h3>Response times</h3><svg id="lat" role="img" aria-label="Histogram of response times"></svg></div></div>
+ <div class="row" style="justify-content:space-between;margin-top:32px"><h3 style="margin:0">Requests</h3><div class="row"><select id="lf" aria-label="Filter requests"><option value="">All requests</option><option value="cached">From cache</option><option value="fell">Used a fallback</option><option value="up" data-demo>Moved up by cascade</option><option value="err">Failed</option></select><button id="copylog">Copy log as JSON</button></div></div>
+ <div id="log"><table><thead><tr><th>Prompt<th>Answered by<th>Time<th>Cost</thead><tbody></tbody></table></div>
+</div></main>
+
+<style>
+#mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:22px 0}.mod{border:1px solid var(--line);border-top:8px solid var(--c);border-radius:6px;padding:18px;display:grid;gap:12px}.mod input,.mod select{width:100%;display:block;margin-top:4px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.brk{font-weight:700}
+#set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}#set select,#set input[type=number]{width:100%;margin-top:4px;display:block}
+@media(max-width:820px){#mods,#set{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-models" class="view" hidden><div class="in"><h2>Models</h2><p class="mute" id="mabout">Sample names, prices and speeds. Enter your providers' current numbers. Prices are US dollars per million tokens.</p><div id="mods"></div></div>
+ <div class="soft"><div class="in"><h2>Rules that protect you</h2><div id="set" style="margin-top:20px">
+ <div class="stackv"><label><b>Cache</b><select id="cache"><option value="off">Off</option><option value="exact">Same prompt only</option><option value="similar" data-demo>Similar prompts too</option></select></label><label id="simbox">Reuse an answer at <b id="simv"></b> similarity<input type="range" id="sim" min="50" max="100"></label><p class="sm mute" data-demo>Similarity here compares letter groups. A real system would use embeddings. Set it too low and people get the wrong answer.</p></div>
+ <div class="stackv" data-demo><label><b>Retries before falling back</b><select id="retries"><option>0</option><option>1</option><option>2</option></select></label><label><b>Circuit breaker</b><select id="breaker"><option value="0">Off</option><option value="3">Skip a model after 3 failures in a row</option><option value="5">Skip a model after 5 failures in a row</option></select></label><p class="sm mute">A skipped model gets another chance after 15 requests.</p></div>
+ <div class="stackv"><label><b>Budget in US dollars</b><input id="budget" type="number" min="0" step="any"></label><p class="sm mute" id="babout">Counts everything in the traffic log. Once it's spent, every prompt goes to the small model. Enter 0 for no budget.</p><button id="reset">Reset all settings</button></div></div></div></div>
+</main>
+
+<main id="v-connect" class="view" hidden><div class="in two"><section class="stackv"><h2 id="ch">Connect your backend</h2><p id="cabout">This is the demo. To use real models, start the backend from the <code>backend</code> folder and open <a href="http://localhost:8000" style="color:inherit">http://localhost:8000</a>. The page then connects by itself.</p><pre data-demo>.venv\Scripts\python -m uvicorn app.main:app</pre>
+ <p class="sm mute">Keep API keys in the backend's <code>.env</code> file, never in this page.</p><p id="demolink" hidden><a href="?demo" style="color:inherit">Open the demo with simulated models</a></p>
+ <h3 style="margin:12px 0 0" data-demo>Your settings as config.json</h3><p class="sm mute" data-demo>Everything you tuned here, as a file.</p><div data-demo><pre id="cfg" tabindex="0"></pre><button data-copy="cfg">Copy config</button></div></section>
+ <section><h3>What <code>POST /chat</code> receives and returns</h3><pre id="fmt" tabindex="0" style="max-height:none"></pre><button data-copy="fmt">Copy format</button></section></div></main>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),calm=matchMedia('(prefers-reduced-motion:reduce)'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const usd=c=>c===0?'$0':c<.01?'$'+c.toFixed(5):c<1?'$'+c.toFixed(3):'$'+c.toFixed(2),secs=ms=>(ms/1000).toFixed(ms<100?3:1)+'s',num=x=>Math.max(0,Number(x)||0),sum=a=>a.reduce((x,y)=>x+y,0);
+const pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.ceil(a.length*p)-1)]:0,hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt())%9973,7)/9973;
+/* ---------- settings ---------- */
+let K=['small','medium','large'];const SN={rules:'Rules',learned:'Classifier',cascade:'Cascade',large:'Always large',small:'Always small',medium:'Always medium'};
+const DEF={strategy:'rules',a:30,b:55,conf:65,cache:'exact',sim:80,retries:1,breaker:3,budget:0,models:{small:{name:'Small',pin:.15,pout:.6,start:300,per:2,state:'up'},medium:{name:'Medium',pin:.8,pout:3.2,start:500,per:4,state:'up'},large:{name:'Large',pin:3,pout:15,start:800,per:7,state:'up'}}};
+const clone=o=>JSON.parse(JSON.stringify(o));let C=clone(DEF),LIVE=false;
+function merge(s){if(!s||typeof s!=='object')return;for(const k in DEF)if(k!=='models'&&typeof s[k]===typeof DEF[k])C[k]=s[k];for(const m of K)for(const f in DEF.models[m])if(typeof s.models?.[m]?.[f]===typeof DEF.models[m][f])C.models[m][f]=s.models[m][f];if(!SN[C.strategy])C.strategy='rules'}
+const save=()=>{try{localStorage.setItem(LIVE?'router-cfg-live':'router-cfg',JSON.stringify(C))}catch{}};
+const nm=k=>C.models[k].name.trim()||k;
+/* ---------- router 1: fixed rules ---------- */
+const RULES=[['Contains code',25,/```|\b(def|function|class|sql|regex|python|javascript|bug|code|api|query|algorithm)\b/i],['Needs maths',25,/\d\s*[-+*/^%=]\s*\d|\b(calculate|probability|percent|prove|equation|average|interest)\b|\d%/i],['Several steps',22,/\b(then|compare|step by step|plan|design|first|after that|each of)\b/i],['Asks for reasoning',20,/\b(why|explain|trade-?offs?|analy[sz]e|evaluate|recommend|debug|choose)\b/i],['Simple lookup',-15,/^(what is|what's|who|when|where|define|translate|spell|name)\b/i]];
+const words=q=>q.trim()?q.trim().split(/\s+/).length:0;
+function rules(q){const w=words(q),why=[],len=Math.min(25,Math.round(w*.7));let n=len;if(len)why.push([`${w} word${w===1?'':'s'}`,len]);for(const[k,p,r]of RULES)if(r.test(q.trim())){n+=p;why.push([k,p])}return{n:Math.max(0,Math.min(100,n)),why}}
+/* ---------- made-up test set: prompt, small right?, medium right?, large right?, output tokens ---------- */
+let T=[["What is the capital of Karnataka?",1,1,1,20],["Translate 'good morning' into Marathi.",1,1,1,15],["Who wrote Godaan?",1,1,1,20],["Define inflation in one sentence.",1,1,1,45],["Summarise this email in two lines: the client moved Friday's review to Monday and wants the new logo files.",1,1,1,60],["Write a polite reply saying I will be ten minutes late.",1,1,1,60],["Is a tomato a fruit?",1,1,1,40],["Give me five names for a coffee shop.",1,1,1,60],["What is 15% of 240?",1,1,1,25],["When was the Python language first released?",1,1,1,25],["Fix the spelling: recieve, seperate, definately.",1,1,1,30],["Turn this list into a sentence: milk, eggs, bread.",1,1,1,30],["What is an API?",1,1,1,90],["Suggest a subject line for a Diwali sale email.",1,1,1,40],
+["Write a SQL query for the second highest salary in each department, then explain how it handles ties.",0,1,1,420],["Compare microservices and a monolith for a team of four, and recommend one.",0,1,1,600],["A bag has 5 red and 7 blue balls. Two are drawn without replacement. Calculate the probability that both are red.",0,1,1,280],["Why does this Python code print the same list twice? def f(x, a=[]): a.append(x); return a",1,1,1,300],["Plan a database design for a hotel booking app, then list the risks of double booking.",0,0,1,750],["Prove that the square root of 2 is irrational.",1,1,1,380],["Three friends split a bill. Asha pays twice what Ravi pays, and Ravi pays 50 less than Meera. The total is 850. Who pays what?",0,0,1,320],["Is it cheaper to rent or buy if I move every three years?",0,1,1,520],["Design a rate limiter for an API used by 10,000 clients and explain the trade-offs.",0,0,0,800],["My model scores 99% on training data and 62% on test data. What should I do?",0,1,1,450]].map(([q,small,medium,large,out])=>({q,small,medium,large,out}));
+/* ---------- router 2: logistic regression, trained here ---------- */
+const FN=['Starting point','Length',...RULES.map(r=>r[0]),'Has a number'];
+const feat=q=>[1,Math.min(2,words(q)/20),...RULES.map(r=>+r[2].test(q.trim())),+/\d/.test(q)],sig=z=>1/(1+Math.exp(-z)),dot=(w,x)=>w.reduce((s,v,i)=>s+v*x[i],0);
+function train(rows){let w=FN.map(()=>0);for(let e=0;e<500;e++){const g=w.map((v,i)=>i?v*.02:0);for(const[x,y]of rows){const d=(sig(dot(w,x))-y)/rows.length;for(let i=0;i<w.length;i++)g[i]+=d*x[i]}w=w.map((v,i)=>v-.8*g[i])}return w}
+const rows=T.map(t=>[feat(t.q),+!t.small]),SAMPLE=T;let W=train(rows);
+T.forEach((t,i)=>{t.rules=rules(t.q).n;t.learned=Math.round(100*sig(dot(train(rows.filter((_,j)=>j!==i)),rows[i][0])))});
+function learned(q){const x=feat(q);return{n:Math.round(100*sig(dot(W,x))),why:x.map((v,i)=>[FN[i],+(v*W[i]).toFixed(1)]).filter((r,i)=>i&&Math.abs(r[1])>=.1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,5)}}
+const rate=q=>C.strategy==='learned'?learned(q):rules(q),pick=(n,a=C.a,b=C.b)=>LIVE?(n>=b?'large':'small'):n>=Math.max(a,b)?'large':n>=a?'medium':'small';
+/* ---------- router 3: cascade. Confidence is simulated ---------- */
+function sure(q,m,known){const h=hash(q+m);if(known)return Math.round(known[m]?58+h*40:25+h*50);return Math.max(5,Math.min(98,Math.round(100-rules(q).n*{small:.9,medium:.5,large:.2}[m]+(h-.5)*16)))}
+const toks=q=>Math.ceil(q.length/4)+20,cost=(m,i,o)=>(i*num(C.models[m].pin)+o*num(C.models[m].pout))/1e6,speed=(m,o)=>num(C.models[m].start)+o*num(C.models[m].per);
+/* ---------- the engine: cache, budget, routing, retries, breaker, fallback ---------- */
+let log=[],store=[],br={},seq=0,busy=false,run=null;const resetBr=()=>K.forEach(k=>br[k]={fails:0,open:0});resetBr();
+const norm=q=>q.trim().toLowerCase().replace(/[^\p{L}\p{N}%+]+/gu,' ').trim(),grams=s=>{const m=new Map(),t=' '+s+' ';for(let i=0;i<t.length-2;i++){const g=t.slice(i,i+3);m.set(g,(m.get(g)||0)+1)}return m};
+function alike(a,b){let d=0,x=0,y=0;for(const[k,v]of a){x+=v*v;d+=v*(b.get(k)||0)}for(const v of b.values())y+=v*v;return x&&y?d/Math.sqrt(x*y):0}
+function find(q){if(C.cache==='off')return null;const k=norm(q),e=store.find(s=>s.k===k&&s.st===C.strategy);if(e)return{e,s:1};if(C.cache==='exact')return null;const g=grams(k);let b=null;for(const s of store){if(s.st!==C.strategy)continue;const v=alike(g,s.g);if(v*100>=C.sim&&v>(b?.s||0))b={e:s,s:v}}return b}
+const spent=()=>LIVE?SPENT:sum(log.map(r=>r.cost)),over=()=>(LIVE||C.budget>0)&&spent()>=C.budget;
+function demo(q){
+ seq++;const tr=[],add=(n,ms,info='',bad=false)=>tr.push({n,ms:Math.round(ms),info,bad}),known=T.find(t=>t.q===q),r=rate(q),i=toks(q),guess=pick(r.n)==='small'?90:450,o=known?.out||guess,base=cost('large',i,o);
+ const done=x=>({q,score:r.n,base,strategy:C.strategy,trace:tr,ms:sum(tr.map(t=>t.ms)),cost:0,path:[],...x});
+ const c=find(q);if(C.cache!=='off')add('Cache lookup',c?8:12,c?c.s===1?'Same prompt found':`${Math.round(c.s*100)}% similar`:'Nothing saved');
+ if(c)return done({cached:true,model:c.e.model,path:['prompt','cache'],near:c.s<1?c.e.q:null,likeness:c.s,ans:c.e.ans});
+ const tight=over(),path=['prompt','cache','router'];let spentNow=0,cas=C.strategy==='cascade'&&!tight,want=tight||cas?'small':C.strategy==='large'?'large':pick(r.n),n=K.indexOf(want);
+ add('Router',C.strategy==='learned'?6:2,tight?'Budget spent, using small':cas?'Start with small':`Difficulty ${r.n}, chose ${nm(want).toLowerCase()}`);
+ const chain=cas?K:[want,...K.slice(n+1),...K.slice(0,n).reverse()];let model=null,fell=false,up=0,last=null;
+ for(const m of chain){const M=C.models[m],B=br[m];
+  if(B.open>seq){add(nm(m),0,'Skipped, circuit breaker open',true);if(m===want||cas)fell=true;continue}
+  path.push(m);let ok=false;
+  for(let t=0;t<=C.retries&&!ok;t++){ok=M.state!=='down'&&!(M.state==='flaky'&&Math.random()<.45);
+   if(ok){B.fails=0;B.open=0;const ms=speed(m,o)*(.85+.3*hash(q+seq))*(M.state==='slow'?4:1);spentNow+=cost(m,i,o);
+    if(cas&&m!=='large'){const s=sure(q,m,known);if(s<C.conf){add(nm(m),ms,`Only ${s}% confident, moving up`);last=m;up++;break}add(nm(m),ms,`${s}% confident, accepted`)}else add(nm(m),ms,`${i} tokens in, ${o} out`);model=m}
+   else{B.fails++;add(nm(m),1000,t<C.retries?'Timed out, trying again':'Timed out',true);if(C.breaker&&B.fails>=C.breaker){B.open=seq+15;break}}}
+  if(model)break;if(!ok)fell=true}
+ if(!model&&last){model=last;add(nm(last),0,'Used its answer, nothing better was up')}
+ if(!model)return done({err:true,path,cost:spentNow,fell:false});
+ const x=done({want,model,fell,up,path,cost:spentNow,tight,ans:`This is a demo, so no model was called. With your backend connected, the ${nm(model).toLowerCase()} model's answer appears here.`});
+ if(C.cache!=='off'){const k=norm(q);store=store.filter(s=>s.k!==k||s.st!==C.strategy);store.push({k,st:C.strategy,g:grams(k),q,model,ans:x.ans});if(store.length>300)store.shift()}return x}
+const row=d=>{const ms=num(d.latency_ms),route=K.includes(d.route)?d.route:d.model;
+ return{q:String(d.message??''),real:true,err:!!d.error,why:d.detail,tight:!!d.over_budget,score:num(d.score),model:d.model,want:route,fell:!!d.fallback,cached:!!d.cached,up:0,cost:num(d.cost_usd),base:d.error?0:cost('large',num(d.input_tokens),num(d.output_tokens)),ms,strategy:d.strategy,ans:String(d.answer??''),path:d.cached?['prompt','cache']:[...new Set(['prompt','cache','router',route,...(d.model?[d.model]:[])])],trace:(d.trace||[]).map(s=>({n:String(s.step),ms:num(s.ms),info:String(s.info??''),bad:!!s.failed})),t:d.time*1000||Date.now()}};
+async function real(q){
+ const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,strategy:C.strategy,large_from:C.b,use_cache:C.cache!=='off'}),signal:AbortSignal.timeout(400000)}),d=await r.json().catch(()=>({}));
+ if(!r.ok&&!d.error)throw Error(typeof d.detail==='string'?d.detail:`The API answered with status ${r.status}. Check its terminal for the error.`);return row({...d,message:q,strategy:C.strategy})}
+/* ---------- playground ---------- */
+function live(){const q=$('q').value,r=rate(q),cas=C.strategy==='cascade',big=C.strategy==='large',to=cas?'small':big?'large':pick(r.n);
+ $('sc').textContent=big?'Every prompt goes to the large model':cas?`Difficulty ${r.n} of 100. Starts small, moves up if unsure`:`Difficulty ${r.n} of 100, goes to ${LIVE?nm(to):nm(to).toLowerCase()}`;
+ $('fill').style.width=r.n+'%';for(const[i,v]of[['ma',C.a],['mb',LIVE?C.b:Math.max(C.a,C.b)]]){$(i).style.left=Math.min(100,v)+'%';$(i).hidden=cas||big||v>100}if(LIVE||!cas&&!big&&Math.abs(C.a-C.b)<14)$('ma').hidden=true;
+ $('why').innerHTML=r.why.map(([k,p])=>`<li>${esc(k)} <b>${p>0?'+':'−'}${Math.abs(p)}</b></li>`).join('')||'<li>Start typing to see the score.</li>';if(!busy)map([],to)}
+let P={};
+function map(lit=[],next){
+ const s=$('map'),w0=s.clientWidth;if(!w0)return;const tall=w0<520,w=tall?Math.min(140,(w0-20)/3):Math.min(122,w0*.215),h=54,H=tall?320:220;s.style.height=H+'px';s.setAttribute('viewBox',`0 0 ${w0} ${H}`);
+ const g=(w0-4*w)/3,mid=(w0-w)/2,e=w0-w-2;P=tall?{prompt:[mid,2],cache:[mid,88],router:[mid,174],small:[2,262],medium:[mid,262],large:[e,262]}:{prompt:[2,83],cache:[w+g,83],router:[2*(w+g),83],small:[e,2],medium:[e,83],large:[e,164]};if(LIVE)delete P.medium;
+ const st=k=>br[k].open>seq?'skipped':C.models[k].state==='up'?'working':C.models[k].state,cut=t=>t.length>13?t.slice(0,12)+'…':t,info={prompt:['Prompt',''],cache:['Cache',C.cache==='off'?'off':LIVE?'on':store.filter(s=>s.st===C.strategy).length+' saved'],router:['Router',SN[C.strategy].toLowerCase()]};for(const k of K)info[k]=[nm(k),LIVE?'':st(k)];
+ const c=k=>[P[k][0]+w/2,P[k][1]+h/2],E=[['prompt','cache'],['cache','router'],...K.map(k=>['router',k])],legs=lit.slice(1).map((b,i)=>[lit[i],b]),on=(a,b)=>legs.some(l=>l[0]===a&&l[1]===b);
+ const line=(a,b,l)=>{const[x,y]=c(a),[X,Y]=c(b);if(K.includes(a)){const far=Math.abs(K.indexOf(a)-K.indexOf(b))>1?1:0;return tall?`<path class="wire lit" d="M${x} ${y-h/2}Q${(x+X)/2} ${y-h/2-24-20*far} ${X} ${Y-h/2}"/>`:`<path class="wire lit" d="M${x-w/2} ${y}Q${x-w/2-24-20*far} ${(y+Y)/2} ${X-w/2} ${Y}"/>`}return`<path class="wire ${l?'lit':''}" d="M${x} ${y}L${X} ${Y}"/>`};
+ s.innerHTML=E.map(([a,b])=>line(a,b,on(a,b))).join('')+Object.keys(P).map(k=>`<g class="${lit.length&&k===lit[lit.length-1]?'end':lit.includes(k)?'lit':k===next&&$('q').value.trim()?'next':''}"><rect class="node" x="${P[k][0]}" y="${P[k][1]}" width="${w}" height="${h}" rx="8"/><text class="nt" text-anchor="middle" x="${c(k)[0]}" y="${c(k)[1]+(info[k][1]?-3:5)}">${esc(cut(info[k][0]))}</text><text class="ns" text-anchor="middle" x="${c(k)[0]}" y="${c(k)[1]+16}">${info[k][1]}</text></g>`).join('')+legs.filter(l=>K.includes(l[0])).map(l=>line(...l,1)).join('')}
+function result(r){
+ const cut=r.base>0?Math.round(100*(1-r.cost/r.base)):0,head=r.err?'No model could answer':r.cached?'Answered from the cache':r.up?`${nm(r.model)} answered after moving up`:r.fell?`${nm(r.model)} answered as the fallback`:`${nm(r.model)} model answered`;
+ $('out').innerHTML=`<b class="big">${esc(head)}</b><p>It cost ${usd(r.cost)} and took ${secs(r.ms)}. ${r.err?(r.real?esc(r.why||'The trace shows what went wrong.'):'Turn a model back on in Models and rules.'):r.base<=0?'':cut>0?`Always using large would cost ${r.real?'about ':''}${usd(r.base)}, so you saved ${cut}%.`:cut<0?`That is ${-cut}% more than going straight to large, because more than one model was paid.`:'That is the same as always using large.'}</p>${r.near?`<p style="margin-top:10px"><b>Check this one.</b> The answer was reused from a ${Math.round(r.likeness*100)}% similar prompt: “${esc(r.near)}”</p>`:''}${r.tight?'<p style="margin-top:10px"><b>Budget spent.</b> Everything goes to the small model.</p>':''}${r.ans?`<p id="ans" class="${r.real?'':'sm mute'}">${esc(r.ans)}</p>`:''}`;
+ const mx=Math.max(sum(r.trace.map(t=>t.ms)),1);let at=0;$('trace').innerHTML=r.trace.map(t=>{const x=100*at/mx;at+=t.ms;return`<div class="tr ${t.bad?'bad':''}"><span>${esc(t.n)}<small>${esc(t.info)}</small></span><div>${t.ms?`<i style="left:${Math.min(99,x)}%;width:${100*t.ms/mx}%"></i>`:''}</div><span>${t.ms?secs(t.ms):'–'}</span></div>`}).join('')}
+async function travel(p){if(calm.matches){map(p);return}for(let i=1;i<=p.length;i++){map(p.slice(0,i));if(i<p.length)await wait(230)}}
+async function send(q){
+ q=q.trim();if(busy)return;if(!q){$('out').innerHTML='<p>Type a prompt first.</p>';$('q').focus();return}
+ busy=true;$('send').disabled=$('again').disabled=true;try{let r;if(LIVE){$('out').innerHTML='<p>Waiting for the model. The local model can take half a minute.</p>';$('trace').innerHTML='';r=await real(q)}else r=demo(q);run=r;push(r);await travel(r.path);result(r)}
+ catch(e){map();$('trace').innerHTML='';$('out').innerHTML=`<b class="big">No answer</b><p>${esc(e.name==='TimeoutError'?'The API took too long.':e instanceof TypeError?'Could not reach the API. Check that the backend is still running.':e.message)}</p>`}
+ busy=false;$('send').disabled=$('again').disabled=false}
+/* ---------- evaluation ---------- */
+function one(t,s,a,b,cf){if(t.cost){const m=K.includes(s)?s:pick(t[s],a,b);return{m,c:t.cost[m],ms:t.ms[m]}}const i=toks(t.q);if(s==='cascade'){let c=0,ms=0;for(const m of K){c+=cost(m,i,t.out);ms+=speed(m,t.out);if(m==='large'||sure(t.q,m,t)>=cf)return{m,c,ms}}}const m=K.includes(s)?s:pick(t[s],a,b);return{m,c:cost(m,i,t.out),ms:speed(m,t.out)}}
+function test(s,a=C.a,b=C.b,cf=C.conf){let c=0,ok=0,low=0,high=0;const ms=[];for(const t of T){const r=one(t,s,a,b,cf);c+=r.c;ms.push(r.ms);if(t[r.m]){ok++;if(K.slice(0,K.indexOf(r.m)).some(k=>t[k]))high++}else if(K.slice(K.indexOf(r.m)+1).some(k=>t[k]))low++}return{s,a,b,cf,c:1000*c/T.length,ok,low,high,avg:sum(ms)/T.length,p95:pct(ms,.95)}}
+function grid(s){const o=[];if(s==='cascade'){for(let c=0;c<=100;c+=2)o.push(test(s,C.a,C.b,c))}else if(s==='large')o.push(test(s));else if(LIVE)for(let b=0;b<=101;b++)o.push(test(s,b,b));else for(let a=0;a<=101;a+=a===100?1:4)for(let b=a;b<=101;b+=b===100?1:4){o.push(test(s,a,b));if(b>100)break}return o}
+const setting=p=>p.s==='cascade'?`move up below ${p.cf}% confidence`:p.s==='large'?'always large':LIVE?`large from ${p.b>100?'never':p.b}`:`medium from ${p.a>100?'never':p.a}, large from ${p.b>100?'never':p.b}`;
+let G=[],GP=[],hov=null;
+function evalu(){
+ if(LIVE&&!EV){$('find').textContent='No results yet';$('about').innerHTML='The 100 test questions need answers from both models. In the <code>backend</code> folder, run <code>.venv\\Scripts\\python eval\\run_eval.py</code>, then reload this page.';$('ev').hidden=true;return}
+ const L=test('large'),r=test(C.strategy),cut=L.c?Math.round(100*(1-r.c/L.c)):0,cas=C.strategy==='cascade',big=C.strategy==='large';
+ $('find').textContent=big?`Always using large gets ${r.ok} of ${T.length} right at full cost`:cut>0?`The ${SN[C.strategy].toLowerCase()} strategy cuts cost by ${cut}% and gets ${r.ok} of ${T.length} right`:`The ${SN[C.strategy].toLowerCase()} strategy saves nothing at this setting`;
+ $('cmp').tBodies[0].innerHTML=['small',...(LIVE?[]:['medium']),'rules','learned',...(LIVE?[]:['cascade']),'large'].map(s=>{const x=test(s);return`<tr class="${s===C.strategy?'on':''}"><td>${s==='small'||s==='medium'?SN[s]:`<button data-s="${s}" aria-pressed="${s===C.strategy}">${SN[s]}</button>`}<td>${x.ok} of ${T.length}<td>${usd(x.c)}<td>${secs(x.avg)}<td>${secs(x.p95)}<td>${x.low}<td>${x.high}</tr>`}).join('');
+ $('limits').hidden=cas||big;$('cbox').hidden=!cas;$('av').textContent=C.a>100?'never':C.a;$('bv').textContent=C.b>100?'never':C.b;$('cv').textContent=C.conf+'%';$('gv').textContent=$('goal').value;$('cs').textContent=SN[C.strategy].toLowerCase();
+ $('wrong').textContent=`${r.low} question${r.low===1?'':'s'} failed that a larger model answered correctly.`+(cas?' Confidence is simulated here. In your project, measure whether it can be trusted.':'');
+ G=grid(C.strategy);cloud(r);
+ const f=$('qf').value,ls=T.map((t,i)=>({t,i,r:one(t,C.strategy,C.a,C.b,C.conf)})).filter(({t,r})=>!f||(f==='low'?!t[r.m]&&K.slice(K.indexOf(r.m)+1).some(k=>t[k]):t[r.m]&&K.slice(0,K.indexOf(r.m)).some(k=>t[k])));
+ $('qs').innerHTML=ls.map(({t,i,r})=>`<button data-i="${i}"><span>${esc(t.q)}</span><span>${t[C.strategy]??t.rules}</span><span>${esc(nm(r.m))}</span><span class="${t[r.m]?'':'x'}">${t[r.m]?'✓ Correct':'✕ Wrong'}</span></button>`).join('')||'<p style="padding:14px 0">None with this setup.</p>'}
+function cloud(r=test(C.strategy)){
+ const s=$('cloud'),w=s.clientWidth,H=340;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${H}`);const N=T.length,D=N>40?10:4,S=test('small'),L=test('large'),all=[...G,S,L,r],mx=Math.max(...all.map(p=>p.c),1e-9)*1.08,lo=Math.max(0,Math.floor((Math.min(...all.map(p=>p.ok))-2)/D)*D),X=v=>34+(w-48)*v/mx,Y=v=>16+(H-62)*(N-v)/(N-lo);
+ GP=G.map(p=>({p,x:X(p.c),y:Y(p.ok)}));const seen=new Set(),dots=GP.filter(d=>{const k=Math.round(d.x/3)+','+d.p.ok;return!seen.has(k)&&seen.add(k)});
+ const fr=[];let best=-1;for(const p of[...G].sort((a,b)=>a.c-b.c||b.ok-a.ok))if(p.ok>best){fr.push(p);best=p.ok}
+ let g='';for(let v=lo;v<=N;v+=D)g+=`<line class="g" x1="34" x2="${w-8}" y1="${Y(v)}" y2="${Y(v)}"/><text class="t" x="26" y="${Y(v)+4}" text-anchor="end">${v}</text>`;for(let i=0;i<4;i++){const v=mx/1.08*i/3;g+=`<text class="t" x="${X(v)}" y="${H-20}" text-anchor="${i===3?'end':'middle'}">${usd(+v.toFixed(2))}</text>`}
+ const rx=X(r.c),ry=Y(r.ok),mk=(p,t,e)=>`<circle class="d" cx="${X(p.c)}" cy="${Y(p.ok)}" r="6"/>`+(Math.hypot(X(p.c)-rx,Y(p.ok)-ry)<76?'':`<text x="${X(p.c)+(e?6:-4)}" y="${Y(p.ok)+(e?-13:26)}" text-anchor="${e?'end':'start'}">${t}</text>`),end=rx>w*.6;
+ s.innerHTML=g+dots.map(d=>`<circle class="c" cx="${d.x}" cy="${d.y}" r="3.5"/>`).join('')+`<path class="f" d="M${fr.map((p,i)=>i?`H${X(p.c)}V${Y(p.ok)}`:X(p.c)+' '+Y(p.ok)).join('')}"/>`+mk(S,'Always small',0)+mk(L,'Always large',1)+(hov?`<circle class="h" cx="${hov.x}" cy="${hov.y}" r="8"/>`:'')+`<circle class="now" cx="${rx}" cy="${ry}" r="10"/><text style="font-weight:700" x="${rx+(end?-6:14)}" y="${ry+30}" text-anchor="${end?'end':'start'}">Your setting</text>`;
+ $('ctip').innerHTML=hov?`<b>${hov.p.ok} of ${N} for ${usd(hov.p.c)}</b> per 1,000: ${setting(hov.p)}. Click to use it.`:'Correct answers go up, cost per 1,000 prompts goes right. The line shows the most correct answers you can get at each cost. Point at a dot to see it, click to use it.'}
+const nearest=e=>{const b=$('cloud').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=null,d=1e9;for(const p of GP){const v=Math.hypot(p.x-x,p.y-y);if(v<d){d=v;m=p}}return d<40?m:null};
+const use=p=>{C.strategy=p.s;if(p.s==='cascade')C.conf=p.cf;else if(p.s!=='large'){C.a=p.a;C.b=p.b}hov=null;sync()};
+/* ---------- traffic ---------- */
+let timer=null,SPENT=0,EV=null;const push=r=>{log.push({...r,t:Date.now()});SPENT+=r.cost;if(log.length>2000)log.shift();traffic()};
+const who=r=>r.err?'Failed':r.cached?'Cache':nm(r.model)+(r.up?' (moved up)':r.fell?' (fallback)':'');
+function traffic(){
+ if($('v-traffic').hidden)return;const n=log.length,sp=spent(),ba=sum(log.map(r=>r.base)),lc=sum(log.map(r=>r.cost)),ms=log.map(r=>r.ms),hit=log.filter(r=>r.cached).length,bad=log.filter(r=>r.err).length;
+ $('kpi').innerHTML=[[n.toLocaleString('en-US'),'requests'],[usd(sp),LIVE||C.budget?`of ${usd(C.budget)} budget`:'spent'],[(ba?Math.round(100*(1-lc/ba)):0)+'%',LIVE?'saved, estimated against always large':'saved against always large'],[secs(pct(ms,.95)),`slowest 5%, half under ${secs(pct(ms,.5))}`],[(n?100*(n-bad)/n:100).toFixed(bad?1:0)+'%','answered']].map(([a,b])=>`<div><b>${a}</b><span class="sm mute">${b}</span></div>`).join('');
+ const open=K.filter(k=>br[k].open>seq);$('note').textContent=[over()?'Budget spent. Every prompt now goes to the small model.':C.budget&&sp>.8*C.budget?'More than 80% of the budget is spent.':'',open.length?`Circuit breaker open for ${open.map(nm).join(' and ')}. Requests skip ${open.length>1?'them':'it'} instead of waiting.`:''].filter(Boolean).join(' ');
+ const sh=[['Cache',hit,'var(--line)'],...K.map((k,i)=>[nm(k),log.filter(r=>!r.cached&&!r.err&&r.model===k).length,`var(--${'sml'[i]})`])];
+ $('share').innerHTML=sh.map(([,v,c])=>v?`<i style="width:${100*v/n}%;background:${c}"></i>`:'').join('');$('sharel').innerHTML=sh.map(([k,v,c])=>`<span><i style="background:${c}"></i>${esc(k)} ${n?Math.round(100*v/n):0}%</span>`).join('');
+ const f=$('lf').value;$('log').querySelector('tbody').innerHTML=log.map((r,i)=>[r,i]).filter(([r])=>!f||r[f]).slice(-40).reverse().map(([r,i])=>`<tr data-i="${i}"><td><button>${esc(r.q.length>74?r.q.slice(0,72)+'…':r.q)}</button><td>${esc(who(r))}<td>${secs(r.ms)}<td>${usd(r.cost)}</tr>`).join('')||'<tr><td colspan="4">Nothing here yet.</td></tr>';
+ spend();lat(ms)}
+function spend(){const s=$('spend'),w=s.clientWidth,H=220,n=log.length;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${H}`);let a=0,b=0;const A=[0],B=[0];for(const r of log){A.push(a+=r.cost);B.push(b+=r.base)}const mx=Math.max(a,b,1e-9)*1.08,X=i=>8+(w-140)*i/Math.max(1,n),Y=v=>14+(H-40)*(1-v/mx),ln=v=>'M'+v.map((y,i)=>X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('L');let ya=Y(a),yb=Y(b);if(Math.abs(ya-yb)<38){if(a<=b){yb=Math.max(14,Math.min(yb,H-66));ya=yb+38}else{ya=Math.max(14,Math.min(ya,H-66));yb=ya+38}}
+ s.innerHTML=`<line class="g" x1="8" x2="${w-132}" y1="${Y(0)}" y2="${Y(0)}"/>`+(n?`<path class="b" d="${ln(B)}"/><path class="a" d="${ln(A)}"/><text x="${X(n)+10}" y="${yb}">Always large</text><text class="t" x="${X(n)+10}" y="${yb+17}">${usd(b)}</text><text style="font-weight:700" x="${X(n)+10}" y="${ya}">Routed</text><text class="t" x="${X(n)+10}" y="${ya+17}">${usd(a)}</text>`:'')}
+function lat(ms){const s=$('lat'),w=s.clientWidth,H=220;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${H}`);if(!ms.length){s.innerHTML='';return}const top=Math.max(1000,...ms),st=[250,500,1000,2000,5000].find(x=>top/x<=14)||10000,n=Math.floor(top/st)+1,B=Array(n).fill(0);ms.forEach(m=>B[Math.floor(m/st)]++);const mx=Math.max(...B),bw=(w-8)/n,Y=v=>28+(H-56)*(1-v/mx),p=pct(ms,.95),px=Math.min(w-4,p/st*bw),e=px>w*.6,k=Math.ceil(n/6);
+ s.innerHTML=`<line class="g" x1="0" x2="${w}" y1="${H-28}" y2="${H-28}"/>`+B.map((v,i)=>v?`<rect x="${i*bw+1}" y="${Y(v)}" width="${Math.max(2,bw-2)}" height="${H-28-Y(v)}" rx="3"><title>${v} requests, ${secs(i*st)} to ${secs((i+1)*st)}</title></rect>`:'').join('')+B.map((_,i)=>i%k?'':`<text class="t" x="${i*bw+2}" y="${H-10}">${i*st/1000}s</text>`).join('')+`<line class="p" x1="${px}" x2="${px}" y1="8" y2="${H-28}"/><text x="${px+(e?-8:8)}" y="16" text-anchor="${e?'end':'start'}">95% are faster than ${secs(p)}</text>`}
+const stop=()=>{clearTimeout(timer);timer=null;$('play').textContent='Start traffic'};
+const tick=()=>{const t=T[Math.floor(Math.random()*T.length)].q,v=Math.random();push(demo(v<.2?t:t.replace(/[.?]?$/,v<.4?' please':` (request ${seq+1})`)));timer=setTimeout(tick,+$('rate').value)};
+/* ---------- models and settings ---------- */
+function mods(){$('mods').innerHTML=K.map((k,i)=>{const m=C.models[k],f=(id,l,v,t='number')=>`<label class="sm">${l}<input id="${k}-${id}" data-k="${k}" data-f="${id}" type="${t}" ${t==='number'?'min="0" step="any"':'maxlength="24"'} value="${esc(v)}"></label>`;
+ return`<div class="mod" style="--c:var(--${'sml'[i]})">${f('name','Name',m.name,'text')}<div class="pair">${f('pin','Input price',m.pin)}${f('pout','Output price',m.pout)}</div><div class="pair" data-demo>${f('start','Start-up, ms',m.start)}${f('per','Per token, ms',m.per)}</div><label class="sm" data-demo>Condition<select id="${k}-state" data-k="${k}" data-f="state">${[['up','Working'],['slow','Slow, 4 times longer'],['flaky','Unreliable, fails 45%'],['down','Down']].map(([v,l])=>`<option value="${v}" ${m.state===v?'selected':''}>${l}</option>`).join('')}</select></label><div class="sm brk" data-b="${k}"></div></div>`}).join('');brk()}
+const brk=()=>document.querySelectorAll('[data-b]').forEach(e=>{const k=e.dataset.b;e.textContent=br[k].open>seq?`Breaker open for ${br[k].open-seq} more requests`:''});
+const conf=()=>JSON.stringify({strategy:C.strategy,limits:{medium_from:C.a,large_from:Math.max(C.a,C.b)},cascade:{min_confidence:C.conf/100},cache:{mode:C.cache,min_similarity:C.sim/100},retries:C.retries,circuit_breaker_failures:C.breaker,budget_usd:C.budget,models:Object.fromEntries(K.map(k=>[k,{name:nm(k),input_usd_per_million:C.models[k].pin,output_usd_per_million:C.models[k].pout}]))},null,2);
+const IDS=['strategy','a','b','conf','cache','sim','retries','breaker','budget'];
+function sync(skip){for(const i of IDS)if(i!==skip)$(i).value=C[i];$('simv').textContent=C.sim+'%';$('simbox').hidden=C.cache!=='similar';$('cfg').textContent=conf();save();live();if(!$('v-evaluate').hidden)evalu();traffic()}
+for(const i of IDS)$(i).addEventListener('input',()=>{const v=$(i).value;C[i]=typeof DEF[i]==='number'?num(v):v;if(LIVE);else if(i==='a'&&C.b<C.a)C.b=C.a;if(i==='b'&&C.a>C.b)C.a=C.b;hov=null;sync(i);if(i==='breaker')resetBr()});
+$('mods').addEventListener('input',e=>{const{k,f}=e.target.dataset;if(!k)return;C.models[k][f]=typeof DEF.models[k][f]==='number'?num(e.target.value):e.target.value;if(f==='state'){br[k]={fails:0,open:0};brk()}sync()});
+$('reset').onclick=()=>{C=clone(DEF);resetBr();mods();sync()};
+/* ---------- events ---------- */
+const EX=[0,14,16,18,21];$('ex').innerHTML=EX.map(i=>[i,SAMPLE[i].q]).map(([i,q])=>`<button type="button" data-i="${i}">${esc(q.length>34?q.slice(0,32)+'…':q)}</button>`).join('');
+$('ex').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){$('q').value=SAMPLE[b.dataset.i].q;live();send($('q').value)}};
+$('q').oninput=live;$('ask').onsubmit=e=>{e.preventDefault();send($('q').value)};$('again').onclick=()=>send(run?.q||$('q').value);$('q').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send($('q').value)}};
+$('cmp').onclick=e=>{const s=e.target.closest('button')?.dataset.s;if(s){C.strategy=s;hov=null;sync();$('cmp').querySelector(`[data-s=${s}]`).focus()}};
+$('goal').oninput=()=>$('gv').textContent=$('goal').value;$('qf').onchange=()=>evalu();
+$('auto').onclick=()=>{const g=+$('goal').value,b=['rules','learned',...(LIVE?[]:['cascade']),'large'].flatMap(grid).filter(p=>p.ok>=g).sort((x,y)=>x.c-y.c||y.ok-x.ok)[0];if(!b){$('tuned').textContent=`No setup gets ${g} right. Lower the goal.`;return}use(b);$('tuned').innerHTML=`<b>${SN[b.s]}, ${setting(b)}.</b> It gets ${b.ok} right for ${usd(b.c)} per 1,000. It was tuned on these same ${T.length} questions, so expect a lower score on new ones. ${LIVE?'':'In your project, tune on one set and report on another.'}`};
+$('cloud').onpointermove=e=>{const n=nearest(e);if(n?.p!==hov?.p){hov=n;cloud()}};$('cloud').onpointerleave=()=>{hov=null;cloud()};$('cloud').onclick=e=>{const n=nearest(e);if(n)use(n.p)};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(b){$('q').value=T[b.dataset.i].q;location.hash='playground';live()}};
+$('play').onclick=()=>{if(timer)stop();else{$('play').textContent='Stop traffic';tick()}};$('clear').onclick=()=>{log=[];store=[];run=null;resetBr();$('out').innerHTML='<p>Send a prompt to see the result here.</p>';$('trace').innerHTML='<p class="mute">Each step appears here.</p>';traffic()};$('lf').onchange=traffic;
+$('log').onclick=e=>{const r=log[e.target.closest('tr[data-i]')?.dataset.i];if(!r||busy)return;run=r;$('q').value=r.q;location.hash='playground';result(r);setTimeout(()=>map(r.path),60)};
+$('fmt').textContent=`Request
+{ "message": "What is an API?",
+  "strategy": "rules",
+  "large_from": 30,
+  "use_cache": true }
+
+Response
+{
+  "answer": "An API is...",
+  "model": "small",
+  "route": "small",
+  "score": 4,
+  "cached": false,
+  "fallback": false,
+  "input_tokens": 24,
+  "output_tokens": 90,
+  "cost_usd": 0.00006,
+  "latency_ms": 482,
+  "trace": [
+    { "step": "Cache lookup", "ms": 12,
+      "info": "Nothing saved" },
+    { "step": "Router", "ms": 2,
+      "info": "Chose small" },
+    { "step": "Small", "ms": 468,
+      "info": "", "failed": false }
+  ]
+}
+
+"model" is the one that answered.
+"route" is the router's first choice.
+Both are small or large.
+Only "message" is required.
+If every model fails, the status is 502
+and "detail" says why.`;
+const copy=async(b,t,el)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{if(el)getSelection().selectAllChildren(el);b.textContent=el?'Selected, now copy it':'Copy was blocked'}setTimeout(()=>b.textContent=o,1800)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,$(b.dataset.copy).textContent,$(b.dataset.copy)));$('copylog').onclick=e=>copy(e.target,JSON.stringify(log.map(({ans,...r})=>r),null,1));
+const V=['playground','evaluate','traffic','models','connect'];
+function view(){const h=location.hash.slice(1),v=V.includes(h)?h:V[0];V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v==='playground'){live();if(run&&!busy&&$('q').value.trim()===run.q)map(run.path)}if(v==='evaluate')evalu();if(v==='traffic')traffic();if(v==='models')brk()}
+addEventListener('hashchange',()=>{view();scrollTo(0,0)});
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)'),dark=()=>root.dataset.theme?root.dataset.theme==='dark':sys.matches,label=()=>$('theme').textContent=dark()?'Light mode':'Dark mode';
+try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch{}
+$('theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}};sys.addEventListener('change',label);new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['data-theme']});label();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;view()}});
+/* ---------- start ---------- */
+const hidden=()=>document.querySelectorAll('[data-demo]').forEach(e=>e.hidden=e.disabled=true);
+async function connect(){
+ if(!/^http/.test(location.protocol)||!['localhost','127.0.0.1'].includes(location.hostname)||new URLSearchParams(location.search).has('demo'))return false;
+ const get=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject());let st,ev,lg;try{[st,ev,lg]=await Promise.all(['/api/state','/api/eval','/api/logs'].map(get))}catch{return false}
+ LIVE=true;EV=ev;K=['small','large'];C=clone(DEF);C.b=30;try{merge(JSON.parse(localStorage.getItem('router-cfg-live')))}catch{}
+ if(C.strategy==='cascade')C.strategy='rules';if(C.cache==='similar')C.cache='exact';C.budget=st.budget;for(const k of K)Object.assign(C.models[k],st.models[k]);
+ if(st.weights){W=st.weights;$('strategy').querySelector('[value=learned]').textContent='Classifier: learned from separate training questions'}else{const o=$('strategy').querySelector('[value=learned]');o.disabled=true;o.textContent='Classifier: not trained yet';if(C.strategy==='learned')C.strategy='rules'}
+ if(ev){T=ev.questions;$('goal').min=Math.min(...K.map(k=>T.filter(t=>t[k]).length));$('goal').max=Math.max(...K.map(k=>T.filter(t=>t[k]).length));$('goal').value=Math.round($('goal').max*.95);$('gn').textContent=$('qn').textContent=T.length;$('about').textContent=`${T.length} test questions, each answered once by every model on ${ev.date}. The classifier was trained on ${ev.trained_on} other questions. Moving the limits below re-scores the saved answers and costs nothing.`}
+ log=lg.map(row);SPENT=st.spent;run=log[log.length-1]||null;
+ $('mode').textContent='Connected. Prompts go to real models.';$('th').textContent='Requests so far';$('tabout').textContent='Every real request, newest first, from the backend\'s log.';$('mabout').textContent='The models your backend uses, and their prices in US dollars per million tokens. Change them in backend/app/models.py.';$('babout').textContent='Set BUDGET_USD in backend/.env. Once it is spent, every prompt goes to the small model.';$('ch').textContent='Connected to your backend';$('cabout').textContent=`This page is served by ${location.origin} and uses its models, cache and log.`;$('demolink').hidden=false;
+ mods();hidden();document.querySelectorAll('#mods input,#budget').forEach(e=>e.disabled=true);$('reset').onclick=()=>{C.strategy=DEF.strategy;C.b=30;C.cache=DEF.cache;sync()};sync();if(run){$('q').value=run.q;result(run)}else{$('out').innerHTML='<p>Send a prompt to see the result here.</p>';$('trace').innerHTML='<p class="mute">Each step appears here.</p>'}view();return true}
+const hot=window.claude?.hot,start=async s=>{if(await connect())return;try{merge(JSON.parse(localStorage.getItem('router-cfg')))}catch{}merge(s?.C);if(s?.q!=null)$('q').value=s.q;
+ if(s?.log){log=s.log;run=log[log.length-1]||null}else{for(const i of[0,14,2,5,0,16,12,4,14,18,7,1,21,9])log.push({...demo(T[i].q),t:Date.now()});run=demo($('q').value);log.push({...run,t:Date.now()})}
+ mods();sync();if(run)result(run);else $('out').innerHTML='<p>Send a prompt to see the result here.</p>';view()};
+hot?.snapshot?.(()=>({C,q:$('q').value,log:log.slice(-300)}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+</body></html>

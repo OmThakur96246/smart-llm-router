@@ -1,0 +1,100 @@
+{"id": "t001", "level": "easy", "q": "What is the capital of Australia?", "answers": ["Canberra"]}
+{"id": "t002", "level": "easy", "q": "Who wrote Pride and Prejudice?", "answers": ["Jane Austen", "Austen"]}
+{"id": "t003", "level": "easy", "q": "What is the chemical symbol for sodium?", "answers": ["Na"]}
+{"id": "t004", "level": "easy", "q": "How many hours are there in two days?", "answers": ["48"]}
+{"id": "t005", "level": "easy", "q": "Translate the English word \"house\" into Spanish.", "answers": ["casa", "la casa"]}
+{"id": "t006", "level": "easy", "q": "Which animal is known as the king of the jungle?", "answers": ["lion", "the lion"]}
+{"id": "t007", "level": "easy", "q": "How many sides does an octagon have?", "answers": ["8"]}
+{"id": "t008", "level": "easy", "q": "What is the opposite of \"expand\"?", "answers": ["contract", "shrink", "reduce", "compress"]}
+{"id": "t009", "level": "easy", "q": "Spell this word correctly: definately", "answers": ["definitely"]}
+{"id": "t010", "level": "easy", "q": "What is the tallest mountain on Earth above sea level?", "answers": ["Mount Everest", "Everest", "Mt. Everest", "Mt Everest"]}
+{"id": "t011", "level": "easy", "q": "In which year did the Second World War end?", "answers": ["1945"]}
+{"id": "t012", "level": "easy", "q": "What is the plural of \"mouse\", the animal?", "answers": ["mice"]}
+{"id": "t013", "level": "easy", "q": "Which gas do humans need to breathe in to survive?", "answers": ["oxygen", "O2"]}
+{"id": "t014", "level": "easy", "q": "What is 9 times 6?", "answers": ["54"]}
+{"id": "t015", "level": "easy", "q": "What is 25% of 80?", "answers": ["20"]}
+{"id": "t016", "level": "easy", "q": "How many seconds are there in 5 minutes?", "answers": ["300"]}
+{"id": "t017", "level": "easy", "q": "Which language is mainly spoken in Egypt?", "answers": ["Arabic"]}
+{"id": "t018", "level": "easy", "q": "What is the past tense of \"buy\"?", "answers": ["bought"]}
+{"id": "t019", "level": "easy", "q": "Is this review positive or negative? \"Slow delivery, broken box, and the wrong colour.\"", "answers": ["negative"]}
+{"id": "t020", "level": "easy", "q": "Is this review positive or negative? \"Best purchase I have made this year, my whole family uses it.\"", "answers": ["positive"]}
+{"id": "t021", "level": "easy", "q": "Read this note and say which city the event is in: \"Thanks for signing up. Doors open at six. The venue moved from Pune to Nashik because of the rain, so please check the new map before you travel.\"", "answers": ["Nashik"]}
+{"id": "t022", "level": "easy", "q": "From this text, give only the phone number: \"Call 555-0142 for bookings, or visit the front desk before noon.\"", "answers": ["555-0142", "5550142"]}
+{"id": "t023", "level": "easy", "q": "From this note, what is the total amount? \"Invoice 771 has three items and comes to 4350 rupees, due on 9 June.\"", "answers": ["4350"]}
+{"id": "t024", "level": "easy", "q": "What does the abbreviation \"RAM\" stand for in computing?", "answers": ["random access memory", "random-access memory"]}
+{"id": "t025", "level": "easy", "q": "What does URL stand for?", "answers": ["Uniform Resource Locator"]}
+{"id": "t026", "level": "easy", "q": "Which of these is not an animal: tiger, table, horse, goat?", "answers": ["table"]}
+{"id": "t027", "level": "easy", "q": "Sort these words alphabetically and give the last one: sun, moon, star, comet.", "answers": ["sun"]}
+{"id": "t028", "level": "easy", "q": "What is the boiling point of water at sea level in degrees Celsius?", "answers": ["100"]}
+{"id": "t029", "level": "easy", "q": "Which keyword starts a loop over a list in Python?", "answers": ["for"]}
+{"id": "t030", "level": "easy", "q": "Which SQL keyword sorts the rows of a result?", "answers": ["ORDER BY"]}
+{"id": "t031", "level": "easy", "q": "In Python, what does max(3, 8, 5) return?", "answers": ["8"]}
+{"id": "t032", "level": "easy", "q": "Which HTTP status code means the request succeeded with \"OK\"?", "answers": ["200"]}
+{"id": "t033", "level": "easy", "q": "Who was the first person to walk on the Moon?", "answers": ["Neil Armstrong", "Armstrong"]}
+{"id": "t034", "level": "easy", "q": "What is the currency of the United Kingdom?", "answers": ["pound", "pound sterling", "pounds sterling", "British pound", "the pound sterling", "British pound sterling", "GBP"]}
+{"id": "t035", "level": "easy", "q": "Which planet is closest to the Sun?", "answers": ["Mercury"]}
+{"id": "t036", "level": "easy", "q": "How many legs does a spider have?", "answers": ["8"]}
+{"id": "t037", "level": "easy", "q": "Who developed the theory of general relativity?", "answers": ["Albert Einstein", "Einstein"]}
+{"id": "t038", "level": "easy", "q": "Which bird is a common symbol of peace?", "answers": ["dove", "the dove"]}
+{"id": "t039", "level": "easy", "q": "Name the longest bone in the human body.", "answers": ["femur", "the femur", "thigh bone", "femur (thigh bone)"]}
+{"id": "t040", "level": "easy", "q": "What is the square root of 81?", "answers": ["9"]}
+{"id": "t041", "level": "medium", "q": "A bag costs 1,350 rupees after a 10% discount. What was the original price in rupees?", "answers": ["1500"]}
+{"id": "t042", "level": "medium", "q": "A film starts at 18:50 and ends at 21:25. How many minutes long is it?", "answers": ["155"]}
+{"id": "t043", "level": "medium", "q": "The average of four numbers is 25. Three of them are 19, 31 and 22. What is the fourth number?", "answers": ["28"]}
+{"id": "t044", "level": "medium", "q": "A box has 4 green and 6 white marbles. Two are drawn without replacement. What is the probability that both are green, as a fraction?", "answers": ["2/15"]}
+{"id": "t045", "level": "medium", "q": "What is 24 * 19 + 38?", "answers": ["494"]}
+{"id": "t046", "level": "medium", "q": "A cyclist rides 30 km at 15 km/h and then 30 km at 10 km/h. What is the average speed for the whole ride in km/h?", "answers": ["12"]}
+{"id": "t047", "level": "medium", "q": "Calculate the simple interest in rupees on 8,500 rupees at 6% a year for 4 years.", "answers": ["2040"]}
+{"id": "t048", "level": "medium", "q": "If 8 machines finish a job in 9 hours, how many hours would 6 machines take at the same rate?", "answers": ["12"]}
+{"id": "t049", "level": "medium", "q": "What does this Python code print? print([x ** 2 for x in range(6) if x % 3 == 0])", "answers": ["[0, 9]"]}
+{"id": "t050", "level": "medium", "q": "What does this Python code print? a = [1, 2]; b = a; b.append(3); print(len(a))", "answers": ["3"]}
+{"id": "t051", "level": "medium", "q": "What does this Python code print? print(len(\"mississippi\".replace(\"ss\", \"s\")))", "answers": ["9"]}
+{"id": "t052", "level": "medium", "q": "What does this JavaScript code print? console.log(\"5\" + 3)", "answers": ["53"]}
+{"id": "t053", "level": "medium", "q": "In Python, what is the value of -7 % 3?", "answers": ["2"]}
+{"id": "t054", "level": "medium", "q": "What is the worst-case time complexity of bubble sort on n items, in big O notation?", "answers": ["O(n^2)", "O(n²)", "O(n**2)"]}
+{"id": "t055", "level": "medium", "q": "Which SQL join keeps every row of the left table even without a match?", "answers": ["LEFT JOIN", "LEFT OUTER JOIN", "left"]}
+{"id": "t056", "level": "medium", "q": "Tara is taller than Uma. Vik is shorter than Uma. Wes is taller than Tara. Who is the second tallest?", "answers": ["Tara"]}
+{"id": "t057", "level": "medium", "q": "If no fish are birds and all salmon are fish, can any salmon be a bird? Answer yes or no.", "answers": ["no"]}
+{"id": "t058", "level": "medium", "q": "All roses are flowers. Some flowers fade quickly. Does it follow that some roses fade quickly? Answer yes or no.", "answers": ["no"]}
+{"id": "t059", "level": "medium", "q": "What day of the week comes 75 days after a Friday?", "answers": ["Wednesday"]}
+{"id": "t060", "level": "medium", "q": "What is the next number in the sequence 3, 6, 11, 18, 27?", "answers": ["38"]}
+{"id": "t061", "level": "medium", "q": "Convert the binary number 110011 to decimal.", "answers": ["51"]}
+{"id": "t062", "level": "medium", "q": "How many letters \"s\" are in the word \"possessions\"?", "answers": ["5"]}
+{"id": "t063", "level": "medium", "q": "A taxi charges 60 rupees plus 14 rupees per km. The fare was 270. How many km was the ride?", "answers": ["15"]}
+{"id": "t064", "level": "medium", "q": "A cake for 6 people needs 210 g of sugar. How many grams are needed for 10 people?", "answers": ["350"]}
+{"id": "t065", "level": "medium", "q": "A rectangle has an area of 96 square cm and a width of 8 cm. What is its perimeter in cm?", "answers": ["40"]}
+{"id": "t066", "level": "medium", "q": "What is the median of 21, 8, 15, 4, 19, 10?", "answers": ["12.5"]}
+{"id": "t067", "level": "medium", "q": "How many different ways can the letters of the word BANANA be arranged?", "answers": ["60"]}
+{"id": "t068", "level": "medium", "q": "A salary rises by 20% and then falls by 20%. What percent of the original salary is the final salary?", "answers": ["96"]}
+{"id": "t069", "level": "medium", "q": "Which is larger, 4/7 or 5/9?", "answers": ["4/7"]}
+{"id": "t070", "level": "medium", "q": "Eggs cost 72 rupees a dozen. How many rupees do 30 eggs cost?", "answers": ["180"]}
+{"id": "t071", "level": "hard", "q": "Four people share 1,200 rupees. B gets twice as much as A, C gets 100 more than A, and D gets the same as B. How much does A get? Give a decimal to 2 places.", "answers": ["183.33"]}
+{"id": "t072", "level": "hard", "q": "How many positive integers less than 800 are divisible by 6 but not by 9?", "answers": ["89"]}
+{"id": "t073", "level": "hard", "q": "What is the remainder when 3^200 is divided by 17?", "answers": ["16"]}
+{"id": "t074", "level": "hard", "q": "How many trailing zeros does 90! have?", "answers": ["21"]}
+{"id": "t075", "level": "hard", "q": "Two fair dice are rolled. Given that the sum is even, what is the probability that both dice show the same number? Give a fraction.", "answers": ["1/3"]}
+{"id": "t076", "level": "hard", "q": "2% of emails are spam. A filter flags 90% of spam and 5% of normal email. An email is flagged. What is the probability in percent that it is spam, to one decimal place?", "answers": ["26.9"]}
+{"id": "t077", "level": "hard", "q": "How many ways can 6 people sit in a row if two of them, Tara and Uma, must sit next to each other?", "answers": ["240"]}
+{"id": "t078", "level": "hard", "q": "What is the sum of all prime numbers between 60 and 100?", "answers": ["620"]}
+{"id": "t079", "level": "hard", "q": "How many integers from 1 to 400 have digits that add up to 8?", "answers": ["30"]}
+{"id": "t080", "level": "hard", "q": "One printer finishes a job in 5 hours, another in 7 hours. They work together for 2 hours, then the first one breaks. How many more hours does the second need? Give a fraction or a decimal.", "answers": ["11/5"]}
+{"id": "t081", "level": "hard", "q": "What does this Python code print?\na = [[0] * 2] * 3\na[0][0] = 5\nprint(sum(row[0] for row in a))", "answers": ["15"]}
+{"id": "t082", "level": "hard", "q": "What does this Python code print?\ndef h(n):\n    return 1 if n == 0 else n * h(n - 1) - 1\nprint(h(5))", "answers": ["-86"]}
+{"id": "t083", "level": "hard", "q": "What does this Python code print?\nt = 0\nfor i in range(10):\n    for j in range(i):\n        if (i + j) % 4 == 0:\n            t += 1\nprint(t)", "answers": ["10"]}
+{"id": "t084", "level": "hard", "q": "What does this Python code print?\ns = \"abcdef\"\nprint(s[::-2] + s[1:4])", "answers": ["fdbbcd"]}
+{"id": "t085", "level": "hard", "q": "What does this JavaScript code print? console.log([1, 2, 3].map(parseInt).filter(Number.isInteger).length)", "answers": ["1"]}
+{"id": "t086", "level": "hard", "q": "A column has the values 5, NULL, 5, 7, NULL, 9. In SQL, what is COUNT(DISTINCT col) plus COUNT(*)?", "answers": ["9"]}
+{"id": "t087", "level": "hard", "q": "Table A has 5 rows with key values 1, 2, 2, 3, 5. Table B has 4 rows with key values 2, 2, 3, 4. How many rows does a FULL OUTER JOIN on the key return?", "answers": ["8"]}
+{"id": "t088", "level": "hard", "q": "X says \"Y and Z both lie.\" Y says \"X lies.\" Z says \"Y lies.\" Exactly one of them tells the truth. Who tells the truth?", "answers": ["Y"]}
+{"id": "t089", "level": "hard", "q": "Five books are stacked. The red book is right above the blue one. The green book is at the bottom. The black book is above the red one. The white book is at the top. Which book is in the middle?", "answers": ["red", "the red book", "red book"]}
+{"id": "t090", "level": "hard", "q": "What is the area of a triangle with sides 9, 10 and 17?", "answers": ["36"]}
+{"id": "t091", "level": "hard", "q": "What day of the week was 15 August 1947?", "answers": ["Friday"]}
+{"id": "t092", "level": "hard", "q": "How many days are there from 9 January 2020 to 1 October 2021, not counting the start date?", "answers": ["631"]}
+{"id": "t093", "level": "hard", "q": "What is the smallest positive integer that leaves remainder 1 when divided by 4, 2 when divided by 5, and 3 when divided by 7?", "answers": ["17"]}
+{"id": "t094", "level": "hard", "q": "Solve for the positive value of x: 2x^2 - 9x - 35 = 0.", "answers": ["7"]}
+{"id": "t095", "level": "hard", "q": "15,000 rupees earns 6% yearly interest, compounded every three months. How much is it worth after 1 year, to the nearest rupee?", "answers": ["15920"]}
+{"id": "t096", "level": "hard", "q": "How many subsets of {1, 2, 3, 4, 5, 6, 7} have a sum of 10?", "answers": ["7"]}
+{"id": "t097", "level": "hard", "q": "A frog in a 31 m well jumps up 7 m each day and slips back 3 m each night. On which day does it get out?", "answers": ["7"]}
+{"id": "t098", "level": "hard", "q": "What is the angle in degrees between the hour and minute hands of a clock at 7:20?", "answers": ["100"]}
+{"id": "t099", "level": "hard", "q": "A fair die is rolled 4 times. What is the probability of getting exactly two sixes? Give a fraction.", "answers": ["25/216"]}
+{"id": "t100", "level": "hard", "q": "What is 63957 * 284?", "answers": ["18163788"]}

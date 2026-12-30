@@ -283,7 +283,7 @@ $('play').onclick=()=>{if(timer)stop();else{$('play').textContent='Stop traffic'
 $('log').onclick=e=>{const r=log[e.target.closest('tr[data-i]')?.dataset.i];if(!r||busy)return;run=r;$('q').value=r.q;location.hash='playground';result(r);setTimeout(()=>map(r.path),60)};
 $('fmt').textContent=`Request
 { "message": "What is an API?",
-  "strategy": "rules",
+  "strategy": "learned",
   "large_from": 30,
   "use_cache": true }
 
@@ -329,13 +329,13 @@ const hidden=()=>document.querySelectorAll('[data-demo]').forEach(e=>e.hidden=e.
 async function connect(){
  if(!/^http/.test(location.protocol)||!['localhost','127.0.0.1'].includes(location.hostname)||new URLSearchParams(location.search).has('demo'))return false;
  const get=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject());let st,ev,lg,am;try{[st,ev,lg,am]=await Promise.all(['/api/state','/api/eval','/api/logs','/api/models'].map(get))}catch{return false}
- LIVE=true;EV=ev;TESTED=st.tested;K=['small','large'];C=clone(DEF);C.b=30;try{merge(JSON.parse(localStorage.getItem('router-cfg-live')))}catch{}
+ LIVE=true;EV=ev;TESTED=st.tested;K=['small','large'];C=clone(DEF);C.b=30;C.strategy='learned';try{merge(JSON.parse(localStorage.getItem('router-cfg-live')))}catch{}
  if(C.strategy==='cascade')C.strategy='rules';if(C.cache==='similar')C.cache='exact';C.budget=st.budget;for(const k of K)Object.assign(C.models[k],st.models[k]);
  if(st.weights){W=st.weights;$('strategy').querySelector('[value=learned]').textContent='Classifier: learned from separate training questions'}else{const o=$('strategy').querySelector('[value=learned]');o.disabled=true;o.textContent='Classifier: not trained yet';if(C.strategy==='learned')C.strategy='rules'}
  if(ev){T=ev.questions;$('goal').min=Math.min(...K.map(k=>T.filter(t=>t[k]).length));$('goal').max=Math.max(...K.map(k=>T.filter(t=>t[k]).length));$('goal').value=Math.round($('goal').max*.95);$('gn').textContent=$('qn').textContent=T.length;$('about').textContent=`${T.length} test questions, each answered once by every model on ${ev.date}. The classifier was trained on ${ev.trained_on} other questions. Moving the limits below re-scores the saved answers and costs nothing.`}
  log=lg.map(row);SPENT=st.spent;run=log[log.length-1]||null;
  $('mode').textContent='Connected. Prompts go to real models.';$('th').textContent='Requests so far';$('tabout').textContent='Every real request, newest first, from the backend\'s log.';$('mabout').textContent='Choose which model answers easy prompts and which answers hard ones. You can add your own below.';$('babout').textContent='Set BUDGET_USD in backend/.env. Once it is spent, only free models answer.';$('ch').textContent='Connected to your backend';$('cabout').textContent=`This page is served by ${location.origin} and uses its models, cache and log.`;$('demolink').hidden=false;
- hidden();$('budget').disabled=true;external();ai(am);$('reset').onclick=()=>{C.strategy=DEF.strategy;C.b=30;C.cache=DEF.cache;sync()};sync();if(run){$('q').value=run.q;result(run)}else{$('out').innerHTML='<p>Send a prompt to see the result here.</p>';$('trace').innerHTML='<p class="mute">Each step appears here.</p>'}view();return true}
+ hidden();$('budget').disabled=true;external();ai(am);$('reset').onclick=()=>{C.strategy=st.weights?'learned':'rules';C.b=30;C.cache=DEF.cache;sync()};sync();if(run){$('q').value=run.q;result(run)}else{$('out').innerHTML='<p>Send a prompt to see the result here.</p>';$('trace').innerHTML='<p class="mute">Each step appears here.</p>'}view();return true}
 const hot=window.claude?.hot,start=async s=>{if(await connect())return;try{merge(JSON.parse(localStorage.getItem('router-cfg')))}catch{}merge(s?.C);if(s?.q!=null)$('q').value=s.q;
  if(s?.log){log=s.log;run=log[log.length-1]||null}else{for(const i of[0,14,2,5,0,16,12,4,14,18,7,1,21,9])log.push({...demo(T[i].q),t:Date.now()});run=demo($('q').value);log.push({...run,t:Date.now()})}
  mods();sync();if(run)result(run);else $('out').innerHTML='<p>Send a prompt to see the result here.</p>';view()};

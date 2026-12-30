@@ -8,6 +8,9 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent.parent / ".env")
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # Prices are below, so skip a download at startup.
 
+# Windows can lose a second or more on "localhost" for every connection. Docker sets its own address.
+os.environ.setdefault("OLLAMA_API_BASE", "http://127.0.0.1:11434")
+
 import litellm  # noqa: E402  Reads its keys from the environment, so .env comes first.
 
 from .router import TIERS  # noqa: E402

@@ -38,7 +38,7 @@ def error(kind, message="sk-secret"):
 
 
 def chat(api, message=EASY, **settings):
-    return api.post("/chat", json={"message": message, **settings})
+    return api.post("/chat", json={"message": message, "strategy": "rules", **settings})
 
 
 def test_easy_goes_small_and_hard_goes_large(api):
@@ -60,6 +60,18 @@ def test_repeat_is_cached_but_other_settings_are_not(api):
     chat(api, HARD, large_from=101)
     chat(api, HARD, use_cache=False)
     assert api.calls == ["large", "small", "large"]
+
+
+def test_saved_answers_expire(api, monkeypatch):
+    chat(api)
+    assert chat(api).json()["cached"]
+    monkeypatch.setattr(db, "CACHE_HOURS", 0)
+    assert not chat(api).json()["cached"]
+
+
+def test_classifier_is_the_default(api):
+    reply = api.post("/chat", json={"message": EASY}).json()
+    assert reply["model"] == "small" and api.get("/api/logs").json()[0]["strategy"] == "learned"
 
 
 def test_changed_model_does_not_reuse_old_answers(api, monkeypatch):

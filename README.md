@@ -91,7 +91,7 @@ Added models and their keys are saved as plain text in `backend/custom_models.js
 Invoke-RestMethod http://localhost:8000/chat -Method Post -ContentType application/json -Body '{"message": "What is an API?"}'
 ```
 
-Optional fields: `strategy` (`rules`, `learned` or `large`), `large_from` (0 to 101, default 30) and `use_cache`. Other addresses: `/api/state`, `/api/logs`, `/api/eval` and `/docs`.
+Optional fields: `strategy` (`learned`, `rules` or `large`; default `learned`), `large_from` (0 to 101, default 30) and `use_cache`. Other addresses: `/api/state`, `/api/logs`, `/api/eval` and `/docs`.
 
 ## Tests and evaluation
 
@@ -121,6 +121,8 @@ The evaluation reuses the replies saved in `eval/replies`, so running it again i
 - **The strong model was too good for this test.** The plan was to use Claude Opus 5.6 as the strong model. There was no credit for it, so Haiku took its place. Haiku then got 100%, which means these questions cannot show whether an even stronger model would help.
 - **The rules look at words, not difficulty.** "What is the sum of all prime numbers below 60?" looks like a simple lookup, so it goes to the cheap model, which gets it wrong. That is the main reason for the questions sent too low.
 - **The first grader was unfair to the cheap model.** It rejected right answers such as "A hexagon has six sides" because it expected only "6". It was fixed after reading the failed answers. The same rules grade both models.
+- **Two smarter routers did not help.** Using the meaning of the prompt (embeddings) and using the local model's own confidence were both tried on the training questions. Neither beat the simple classifier. The local model is often confidently wrong.
+- **`localhost` was slow on Windows.** Connecting through `127.0.0.1` saved about 1.7 seconds per local answer in a small test of 6 questions. The times in the table were measured before this fix.
 - **The local model was the slow one.** It ran on a laptop CPU, so the free choice took about 8 times as long.
 
 ## Limitations and next steps
@@ -131,6 +133,7 @@ The evaluation reuses the replies saved in `eval/replies`, so running it again i
 - The limit of 30 was chosen before the test. Moving it on the Evaluate page tunes it on the test questions, so expect worse results on new ones.
 - "$0" for the local model leaves out electricity and the computer.
 - If the local model fails, the prompt goes to the paid model through OpenRouter. Do not use this app for text that must stay on your computer.
+- A repeated question gets the same saved answer for 24 hours, even if the facts have changed. Change `CACHE_HOURS` in `backend/.env` to shorten this.
 - Prompts and answers are stored unencrypted in `backend/router.db`. Delete the file to erase them.
 - Next: harder questions and a more expensive strong model, to see when routing pays off.
 

@@ -6,6 +6,8 @@ import time
 from contextlib import closing
 from pathlib import Path
 
+# Old answers can become wrong, so they are only reused for this long.
+CACHE_HOURS = float(os.getenv("CACHE_HOURS") or 24)
 PATH = Path(os.getenv("ROUTER_DB") or Path(__file__).parent.parent / "router.db")
 
 
@@ -19,12 +21,13 @@ def connect():
 def get_cached(key):
     with connect() as db:
         row = db.execute("SELECT data FROM cache WHERE key = ?", (key,)).fetchone()
-    return json.loads(row[0]) if row else None
+    saved = json.loads(row[0]) if row else {}
+    return saved["data"] if time.time() - saved.get("time", 0) < CACHE_HOURS * 3600 else None
 
 
 def save_cached(key, data):
     with connect() as db, db:
-        db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, json.dumps(data)))
+        db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, json.dumps({"time": time.time(), "data": data})))
 
 
 def add_log(cost, data):

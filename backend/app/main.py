@@ -25,7 +25,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 
 class Chat(BaseModel):
     message: str = Field(max_length=8000)
-    strategy: Literal["rules", "learned", "large"] = "rules"
+    strategy: Literal["rules", "learned", "large"] = "learned"
     large_from: int = Field(30, ge=0, le=101)
     use_cache: bool = True
 

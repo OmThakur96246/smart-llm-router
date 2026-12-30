@@ -29,6 +29,10 @@ An API that sends easy questions to a free local model and hard questions to a s
 
 ![Table and chart comparing the four strategies](docs/evaluate.png)
 
+**Models and rules:** choose the small and large model, or connect your own with an API key.
+
+![Model cards, the list of models and the form to connect a new one](docs/models.png)
+
 **Traffic:** real requests from the log, with spend, savings and response times.
 
 ![Four logged requests with total spend and response times](docs/traffic.png)
@@ -71,6 +75,16 @@ docker run -p 127.0.0.1:8000:8000 --env-file backend/.env -v llm-router-data:/da
 
 Keep the `-v` part. It stores the request log, and without it the budget starts again from zero with each new container.
 
+## Add your own models
+
+Open **Models and rules**, then **Connect a model**. It supports OpenRouter, Claude, OpenAI, Google Gemini, Groq, Mistral, DeepSeek, Together AI, xAI and any OpenAI-style URL.
+
+1. Choose the provider, paste your key and load its models.
+2. Choose a model and check its prices. The budget depends on them.
+3. Test it, add it, then choose it as the small or large model.
+
+Added models and their keys are saved as plain text in `backend/custom_models.json`, which Git ignores. Do not share that file. The results above and the classifier are only for the two built-in models.
+
 ## Use the API
 
 ```powershell
@@ -97,6 +111,7 @@ The evaluation reuses the replies saved in `eval/replies`, so running it again i
 | `backend/app/main.py` | API endpoints, and serves the page |
 | `backend/app/router.py` | Scores a prompt and picks a model |
 | `backend/app/models.py` | Models, prices, retry and fallback |
+| `backend/app/external.py` | Models added on the page, and their keys |
 | `backend/app/db.py` | Cache and request log in SQLite |
 | `backend/eval/run_eval.py` | Asks, grades, trains and compares |
 | `ui/smart-llm-router-ui.html` | The page |
@@ -118,3 +133,7 @@ The evaluation reuses the replies saved in `eval/replies`, so running it again i
 - If the local model fails, the prompt goes to the paid model through OpenRouter. Do not use this app for text that must stay on your computer.
 - Prompts and answers are stored unencrypted in `backend/router.db`. Delete the file to erase them.
 - Next: harder questions and a more expensive strong model, to see when routing pays off.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -5,3 +5,5 @@ __pycache__/
 *.db
 *.db-*
 *.log
+custom_models.json
+custom_models.tmp

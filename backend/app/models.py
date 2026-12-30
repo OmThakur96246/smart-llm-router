@@ -1,4 +1,4 @@
-"""The two models, their prices, and calls with a retry and fallback."""
+"""The two built-in models, their prices, and calls with a retry and fallback."""
 import os
 import time
 from pathlib import Path
@@ -15,6 +15,7 @@ from .router import TIERS  # noqa: E402
 litellm.suppress_debug_info = True
 
 # Prices are US dollars per million tokens, checked in December 2026.
+# The page can put other models in these two places while the app runs: see external.py.
 # Current Claude models reject temperature, so only the local model sets it.
 MODELS = {
     "small": {"name": "Llama 3.2 3B", "id": "ollama_chat/llama3.2:3b", "in": 0, "out": 0,
@@ -33,13 +34,24 @@ class NoAnswer(Exception):
         self.trace, self.cost = trace, cost
 
 
+def price(model, tokens_in, tokens_out):
+    return (tokens_in * model["in"] + tokens_out * model["out"]) / 1e6
+
+
 def cost_of(tier, tokens_in, tokens_out):
-    return (tokens_in * MODELS[tier]["in"] + tokens_out * MODELS[tier]["out"]) / 1e6
+    return price(MODELS[tier], tokens_in, tokens_out)
+
+
+def free_tiers():
+    return [tier for tier in TIERS if MODELS[tier]["in"] == MODELS[tier]["out"] == 0]
 
 
 def ask(tier, prompt, timeout=TIMEOUT):
+    return call(MODELS[tier], prompt, timeout)
+
+
+def call(model, prompt, timeout):
     """One call. Raises LiteLLM's errors."""
-    model = MODELS[tier]
     start = time.perf_counter()
     response = litellm.completion(
         model=model["id"], messages=[{"role": "user", "content": prompt}],
@@ -48,14 +60,14 @@ def ask(tier, prompt, timeout=TIMEOUT):
     tokens_in, tokens_out = response.usage.prompt_tokens, response.usage.completion_tokens
     return {
         "text": response.choices[0].message.content or "", "input_tokens": tokens_in, "output_tokens": tokens_out,
-        "cost_usd": cost_of(tier, tokens_in, tokens_out), "ms": round(1000 * (time.perf_counter() - start)),
+        "cost_usd": price(model, tokens_in, tokens_out), "ms": round(1000 * (time.perf_counter() - start)),
     }
 
 
 def explain(error):
     """A short reason that is safe to show: LiteLLM's own message can contain request details."""
     if "requires more credits" in str(error):
-        return "The OpenRouter account needs more credit"
+        return "The account needs more credit"
     for kind, reason in (
         (litellm.AuthenticationError, "The API key was rejected"),
         (litellm.NotFoundError, "Model not found. If it is local, download it"),
@@ -68,9 +80,9 @@ def explain(error):
     return f"Error ({type(error).__name__})"
 
 
-def answer(prompt, first, only_small=False):
+def answer(prompt, first, only_free=False):
     """Try the chosen model, then the other one. Returns (tier, reply, trace, total cost)."""
-    chain = ["small"] if only_small else [first, *(tier for tier in TIERS if tier != first)]
+    chain = free_tiers() if only_free else [first, *(tier for tier in TIERS if tier != first)]
     trace, cost = [], 0.0
     for tier in chain:
         for attempt in range(2):
@@ -92,4 +104,6 @@ def answer(prompt, first, only_small=False):
             trace.append({"step": MODELS[tier]["name"], "ms": round(1000 * (time.perf_counter() - start)), "failed": True, "info": reason})
             if not again:
                 break
+    if not chain:
+        trace.append({"step": "Budget", "ms": 0, "failed": True, "info": "The budget is spent and neither model is free"})
     raise NoAnswer(trace, cost)

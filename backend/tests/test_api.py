@@ -7,7 +7,7 @@ import litellm
 import pytest
 from fastapi.testclient import TestClient
 
-from app import db, main, models, router
+from app import db, external, main, models, router
 
 EASY = "What is the capital of Karnataka?"
 HARD = "Compare SQL and NoSQL for a payments app, then explain which one you would choose and why."
@@ -17,6 +17,8 @@ HARD = "Compare SQL and NoSQL for a payments app, then explain which one you wou
 def api(tmp_path, monkeypatch):
     """The API with an empty database and fake models. api.fail maps a tier to the errors it raises, in order."""
     monkeypatch.setattr(db, "PATH", tmp_path / "test.db")
+    monkeypatch.setattr(external, "PATH", tmp_path / "custom_models.json")
+    monkeypatch.setattr(models, "MODELS", dict(external.BUILT_IN))
     client = TestClient(main.app, base_url="http://localhost")
     client.calls, client.fail = [], {}
 

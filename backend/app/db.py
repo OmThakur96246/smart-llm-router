@@ -33,9 +33,9 @@ def add_log(cost, data):
 
 
 def logs(limit=2000):
-    """Oldest first."""
+    """Oldest first. Model tests count as spending, but are not requests."""
     with connect() as db:
-        rows = db.execute("SELECT time, data FROM log ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        rows = db.execute("SELECT time, data FROM log WHERE json_extract(data, '$.test') IS NULL ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
     return [{**json.loads(data), "time": at} for at, data in reversed(rows)]
 
 

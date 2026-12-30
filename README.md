@@ -4,7 +4,7 @@ An API that sends easy questions to a free local model and hard questions to a s
 
 ## Results
 
-100 test questions with known answers, run on 30 December 2026. Cheap model: Llama 3.2 3B on a laptop CPU. Strong model: Claude Haiku 5.5.
+100 test questions with known answers. Cheap model: Llama 3.2 3B on a laptop CPU. Strong model: Claude Haiku 5.5.
 
 | Strategy | Correct | USD per 1,000 questions | Saved | Average time | p95 time | Sent too low | Sent too high |
 |---|---|---|---|---|---|---|---|
